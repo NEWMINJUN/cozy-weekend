@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>느긋한 주말</title>
+<meta name="description" content="차를 타고 떠나 캠핑하고, 놀이공원에 가고, 온천에 몸을 담그는 느긋한 게임">
+<meta property="og:title" content="느긋한 주말">
+<meta property="og:description" content="이번 주말엔 어디로 갈까요? 무료로 받아서 느긋하게 놀다 가세요.">
+<meta property="og:image" content="https://newminjun.github.io/cozy-weekend/img/title.jpg">
+<link rel="icon" href="img/van.png">
+<style>
+@font-face { font-family: Jua; src: url(jua.ttf); font-display: block; }
+:root { --bg: #fdfdfb; --pale: #eff5f0; --line: #dfeae1; --ink: #1d3a2d; --soft: #56705f; --green: #1c7549; --sun: #ffc83a; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-padding-top: 240px; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 "Noto Sans KR", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, button, select, .jua { font-family: Jua, "Malgun Gothic", sans-serif; font-weight: 400; }
+button { border: 0; padding: 0; background: none; color: inherit; font-size: inherit; line-height: 1.35; cursor: pointer; }
+button:disabled { cursor: default; opacity: .28; }
+img { display: block; max-width: 100%; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 4px solid var(--green); outline-offset: 2px; }
+
+header { border-bottom: 5px solid var(--green); }
+.top { max-width: 1400px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 44px); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.top img { height: 84px; margin: 12px 0; }
+.tabs { display: flex; align-self: flex-end; gap: clamp(18px, 3vw, 44px); }
+.tabs button { padding: 14px 2px 12px; font-size: clamp(20px, 2vw, 25px); color: var(--soft); border-bottom: 7px solid transparent; }
+.tabs button[aria-selected=true] { color: var(--ink); border-color: var(--sun); }
+
+main { max-width: 1400px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 44px) 70px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+.left { position: sticky; top: 20px; }
+
+/* 홈 */
+.get { display: inline-block; padding: 15px 34px 12px; border-radius: 18px; background: var(--sun); color: var(--ink); font: 400 25px/1.3 Jua, "Malgun Gothic", sans-serif; text-decoration: none; border: 5px solid var(--ink); } .get:hover { background: #ffd666; } .get.wait { background: var(--pale); border-color: var(--line); color: var(--soft); }
+.go { position: relative; height: clamp(430px, calc(100vh - 290px), 820px); overflow: hidden; background: var(--green); }
+.go > img { width: 100%; height: 100%; object-fit: cover; }
+.say { position: absolute; top: clamp(24px, 6vh, 64px); left: max(clamp(16px, 3vw, 44px), calc(50vw - 656px)); }
+.say h2 { font-size: clamp(42px, 5.4vw, 82px); line-height: 1.16; color: #fff; -webkit-text-stroke: clamp(9px, 1vw, 15px) var(--ink); paint-order: stroke fill; margin-bottom: 26px; }
+.spot { position: absolute; left: max(clamp(16px, 3vw, 44px), calc(50vw - 656px)); bottom: 24px; max-width: min(560px, calc(100% - 32px)); padding: 12px 22px 11px; border-radius: 16px; background: #fff; } .spot b { display: block; font: 400 25px/1.3 Jua, sans-serif; color: var(--green); }
+.stops { max-width: 1400px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 44px) 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.stops button { border-radius: 14px; overflow: hidden; background: var(--green); color: #fff; font-size: 19px; } .stops img { width: 100%; height: 78px; object-fit: cover; } .stops span { display: block; padding: 6px 0 4px; } .stops button[aria-pressed=true] { outline: 6px solid var(--sun); }
+.fun { max-width: 1400px; margin: 0 auto; padding: 74px clamp(16px, 3vw, 44px) 80px; } .fun h2 { font-size: clamp(31px, 3.4vw, 46px); line-height: 1.25; } .intro { max-width: 640px; margin: 10px 0 34px; font-size: 19px; }
+.do { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 38px 28px; } .do button { grid-column: span 5; text-align: left; font: inherit; cursor: zoom-in; } .do button:nth-child(4n + 1), .do button:nth-child(4n) { grid-column: span 7; }
+.do img { width: 100%; height: clamp(210px, 27vw, 380px); object-fit: cover; border-radius: 18px; } .do b { display: block; margin-top: 12px; font: 400 25px/1.35 Jua, sans-serif; } .do span { color: var(--soft); }
+
+/* 다운로드 */
+.file { display: flex; align-items: center; gap: 28px; padding: 26px 34px; border-radius: 22px; background: #cfe9d5; } .file > img { width: 118px; } .file div { flex: 1; } .file h2 { font-size: 36px; line-height: 1.25; } .file h2 span { color: var(--green); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px 64px; margin-top: 34px; } .cols h3 { font-size: 25px; margin: 0 0 8px; color: var(--green); } .cols section > :not(h3) + h3 { margin-top: 30px; } .cols ol { padding-left: 24px; } .cols li + li { margin-top: 8px; } .small { font-size: 15px; color: var(--soft); } .small + .small { margin-top: 8px; } .small a { color: var(--green); }
+.keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 28px; } .keys b { font: 400 19px Jua, sans-serif; } .keys dl { display: grid; gap: 7px; margin: 10px 0 0; } .keys dl div { border-top: 2px solid var(--line); padding-top: 7px; } .keys dd { margin: 0; color: var(--soft); font-size: 16px; } .keys kbd { display: inline-block; min-width: 32px; margin-right: 4px; padding: 3px 8px 1px; border-radius: 8px; background: var(--ink); color: #fff; font: 400 16px/1.4 Jua, sans-serif; text-align: center; }
+
+/* 달 넘기기 */
+.month { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.month .name { font-size: 31px; padding: 4px 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; }
+.month .name::after { content: ""; width: 11px; height: 11px; border: solid var(--green); border-width: 0 4px 4px 0; transform: translateY(-3px) rotate(45deg); }
+.month .name[aria-expanded=true]::after { transform: translateY(3px) rotate(225deg); }
+.month .name:hover, .arrow:not(:disabled):hover { background: var(--pale); }
+.arrow { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; }
+.arrow::before { content: ""; width: 13px; height: 13px; border: solid var(--green); border-width: 0 0 4px 4px; transform: translateX(3px) rotate(45deg); }
+.arrow.next::before { transform: translateX(-3px) rotate(225deg); }
+
+/* 달력 */
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.cal .week { text-align: center; color: var(--soft); font-size: 16px; }
+.cell { position: relative; height: clamp(84px, 13.2vh, 126px); border-radius: 12px; overflow: hidden; background: var(--pale); color: #7f9788; font: 400 18px/1.3 Jua, sans-serif; text-align: left; padding: 7px 11px; }
+.cell.today { color: var(--green); box-shadow: inset 0 0 0 3px #b9d6c2; }
+.cell.has { background: var(--green); color: #fff; }
+.cell.has img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cell .n { position: absolute; top: 7px; left: 11px; font-size: 22px; } div.cell .n { font-size: 18px; }
+.cell.has img ~ .n { text-shadow: 0 0 5px rgb(10 40 25 / .85), 0 1px 2px rgb(10 40 25 / .9); }
+.cell .t { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 9px 3px; background: var(--green); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell.on { outline: 6px solid var(--sun); outline-offset: 0; z-index: 1; }
+.cell.more-l { border-top-left-radius: 0; border-bottom-left-radius: 0; } .cell.more-r { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.cell.bug { background: #dcebdf; color: var(--ink); } .cell.bug .t { background: none; color: var(--soft); }
+
+/* 한 해 */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile { position: relative; height: clamp(108px, 17vh, 158px); border-radius: 14px; overflow: hidden; background: var(--pale); color: #7f9788; text-align: left; }
+.tile.has { background: var(--green); color: #fff; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile .t { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 13px 5px; display: flex; justify-content: space-between; gap: 8px; font-size: 19px; }
+.tile.has .t { background: var(--green); } .tile .t small { font-size: 15px; align-self: center; white-space: nowrap; }
+.tile.on { outline: 6px solid var(--sun); z-index: 1; }
+
+/* 오른쪽 */
+.lead { display: block; width: 100%; border-radius: 16px; overflow: hidden; cursor: zoom-in; }
+.lead img { width: 100%; aspect-ratio: 2.1; object-fit: cover; }
+.when { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; color: var(--green); font-size: 20px; }
+.when span + span { display: flex; }
+.lead + .when { margin-top: 14px; } .when:first-child { margin-top: 0; }
+.right h2 { font-size: 31px; line-height: 1.28; text-wrap: balance; }
+.right .sum { margin: 6px 0 12px; color: var(--soft); }
+.did > li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 9px 0; border-top: 2px solid var(--line); }
+.did .p { color: var(--green); font: 400 18px/1.5 Jua, sans-serif; text-align: left; align-self: start; } .link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.did li li + li { margin-top: 3px; }
+.thumbs { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.thumbs button { font: 400 14px/1.4 "Noto Sans KR", "Malgun Gothic", sans-serif; color: var(--soft); text-align: left; cursor: zoom-in; }
+.thumbs img { width: 100%; aspect-ratio: 1.6; object-fit: cover; border-radius: 10px; margin-bottom: 4px; }
+.link { margin-top: 18px; color: var(--green); font-size: 19px; }
+.none { padding: 40px 0; color: var(--soft); }
+
+/* 그때와 지금 */
+.vs { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1.78; --p: 50%; margin-bottom: 14px; }
+.vs > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vs .then { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+.vs i { position: absolute; top: 0; bottom: 0; left: var(--p); width: 5px; margin-left: -2.5px; background: #fff; pointer-events: none; }
+.vs i::after { content: ""; position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; border: 5px solid #fff; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 15l-9 9 9 9M30 15l9 9-9 9'/%3E%3C/svg%3E") center/30px no-repeat; }
+.vs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.vs input:focus-visible ~ i::after { outline: 4px solid var(--sun); }
+.vs b { position: absolute; bottom: 12px; padding: 4px 12px 2px; border-radius: 8px; background: #fff; font: 400 16px/1.5 Jua, sans-serif; pointer-events: none; } .vs b:first-of-type { left: 12px; } .vs b:last-of-type { right: 12px; background: var(--sun); }
+
+.spots { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: -4px 0 12px; } .spots button { padding: 3px 0; font-size: 18px; color: var(--soft); border-bottom: 4px solid transparent; } .spots button[aria-pressed=true] { color: var(--ink); border-color: var(--sun); }
+
+/* 패치노트 */
+.patch { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 56px; align-items: start; }
+.vers { position: sticky; top: 20px; display: grid; gap: 8px; }
+.vers button { padding: 13px 20px 11px; border-radius: 14px; background: var(--pale); text-align: left; font-size: 24px; } .vers small { display: block; font-size: 16px; color: var(--soft); }
+.vers button[aria-pressed=true] { background: var(--sun); } .vers button[aria-pressed=true] small { color: var(--ink); }
+#patchRight { max-width: 820px; } #patchRight .ver { font-size: 62px; line-height: 1; color: var(--green); } #patchRight h2 { font-size: 27px; line-height: 1.35; margin: 10px 0 20px; } #patchRight .when { margin-top: 10px; }
+#patchRight .lead img { aspect-ratio: 2.6; object-position: 50% 40%; }
+#patchRight h3 { margin-top: 30px; font-size: 24px; } #patchRight h3 + ul li { padding: 9px 0; border-top: 2px solid var(--line); } #patchRight h3 + ul { margin-top: 6px; }
+
+/* 버그 */
+.find { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
+.find select, .find input { height: 48px; border: 3px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); padding: 0 14px; font-size: 18px; }
+.find input { flex: 1 1 220px; max-width: 380px; font-family: inherit; font-size: 17px; }
+.find output { margin-left: auto; color: var(--soft); font: 400 19px Jua, sans-serif; }
+.bugs h3 { font-size: 23px; color: var(--green); padding: 26px 0 8px; }
+.bugs li { display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 28px; padding: 12px 0; border-top: 2px solid var(--line); }
+.bugs .p { font: 400 18px/1.5 Jua, sans-serif; } .bugs .fix { color: var(--soft); }
+.bugs li button { grid-column: 2; width: 220px; border-radius: 10px; overflow: hidden; cursor: zoom-in; margin-top: 4px; }
+
+dialog { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; }
+dialog::backdrop { background: rgb(29 58 45 / .85); }
+dialog img { max-width: 94vw; max-height: 86vh; border-radius: 16px; cursor: zoom-out; }
+dialog p { color: #fff; text-align: center; margin-top: 10px; }
+
+@media (max-width: 900px) {
+  .two { grid-template-columns: minmax(0, 1fr); gap: 26px; } .left { position: static; }
+  .top { flex-wrap: wrap; gap: 0 20px; } .top img { height: 60px; margin: 10px 0 0; } .tabs button { padding: 8px 0; }
+  .cal { gap: 4px; } .cell { height: 60px; padding: 4px 7px; border-radius: 9px; } .cell .n, div.cell .n { font-size: 17px; top: 4px; left: 7px; } .cell .t { display: none; } .cell.on { outline-width: 4px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .tile { height: 92px; } .tile .t { font-size: 16px; padding: 5px 9px 3px; }
+  .month .name { font-size: 26px; } .right h2 { font-size: 26px; }
+  .tabs { gap: 18px; max-width: 100%; overflow-x: auto; } .tabs button { flex: none; font-size: 19px; }
+  .go { height: 66vh; min-height: 420px; } .stops { display: flex; overflow-x: auto; padding-bottom: 8px; padding-top: 14px; } .stops button { flex: 0 0 112px; } .stops img { height: 64px; } .stops button[aria-pressed=true] { outline-width: 4px; }
+  .fun { padding-top: 46px; } .do { gap: 28px; } .do button, .do button:nth-child(n) { grid-column: 1 / -1; }
+  .file { flex-wrap: wrap; padding: 20px; gap: 14px 18px; } .file > img { width: 76px; } .file h2 { font-size: 27px; } .file .get { width: 100%; text-align: center; } .cols { grid-template-columns: minmax(0, 1fr); } .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .patch { grid-template-columns: minmax(0, 1fr); gap: 24px; } .vers { position: static; display: flex; overflow-x: auto; } .vers button { flex: none; }
+  .bugs li { grid-template-columns: minmax(0, 1fr); } .bugs li button { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <h1><a href="#home" aria-label="느긋한 주말, 홈으로"><img src="img/logo.png" alt=""></a></h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-home" aria-controls="home">홈</button><button role="tab" id="tab-day" aria-controls="day">개발기</button><button role="tab" id="tab-patch" aria-controls="patch">패치노트</button><button role="tab" id="tab-bug" aria-controls="bug">버그 수정</button><button role="tab" id="tab-down" aria-controls="down">다운로드</button>
+  </div>
+</div></header>
+
+<div id="home" role="tabpanel" aria-labelledby="tab-home">
+  <section class="go">
+    <img id="goPic" alt="">
+    <div class="say"><h2>이번 주말엔<br>어디로 갈까요?</h2><button type="button" class="get" data-go="down">무료로 다운로드</button></div>
+    <p class="spot" aria-live="polite"><b id="goName"></b><span id="goText"></span></p>
+  </section>
+  <div class="stops" id="stops"></div>
+  <section class="fun">
+    <h2>서두를 것 없는 주말이에요</h2>
+    <p class="intro">차에 짐을 싣고 도심을 떠나, 가고 싶은 곳에서 하고 싶은 걸 하면 돼요. 혼자 느긋하게 다녀도 좋고, 친구를 불러 같이 떠나도 좋아요.</p>
+    <div class="do" id="doList"></div>
+  </section>
+</div>
+<main>
+  <div class="two" id="day" role="tabpanel" aria-labelledby="tab-day">
+    <div class="left">
+      <div class="month"><button class="arrow prev" id="prev"></button><button class="name" id="name" aria-expanded="false"></button><button class="arrow next" id="next"></button></div>
+      <div class="cal" id="cal"></div><div class="tiles" id="year" hidden></div>
+    </div>
+    <section class="right" id="dayRight" aria-live="polite"></section>
+  </div>
+  <div class="down" id="down" role="tabpanel" aria-labelledby="tab-down" hidden>
+    <section class="file"><img src="img/van.png" alt=""><div><h2>느긋한 주말 <span id="downVer"></span></h2><p id="downInfo"></p></div><a class="get" id="downGo">다운로드</a></section>
+    <div class="cols">
+      <section><h3>설치하기</h3><ol><li>받은 압축 파일을 풀어요.</li><li>폴더 안의 <b>CozyCamping.exe</b>를 실행해요.</li><li>"Windows의 PC 보호" 창이 뜰 수 있어요. 개인이 만든 게임이라 윈도우가 아직 모르는 파일이라는 뜻이에요. 이 페이지에서 받은 파일이 맞으면 "추가 정보"를 누르고 "실행"을 눌러요.</li></ol>
+        <h3>친구와 같이 하기</h3><p>한 명이 방을 만들고 여섯 자리 코드를 알려 주면, 최대 여덟 명이 같이 놀 수 있어요. 모두 같은 버전이어야 해요.</p>
+        <h3>쓴 것</h3><p class="small">라디오 음악: "Local Forecast - Slower", "Porch Swing Days - slower", "Bossa Antigua", "Cool Vibes", "Cloud Dancer", "Show Your Moves", "Cool Rock", "Ouroboros"<br>Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>)<br>Licensed under Creative Commons: By Attribution 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a>)</p><p class="small">효과음 일부: Pixabay. 글꼴: 주아체, SIL Open Font License.</p></section>
+      <section><h3>조작 키</h3><div class="keys" id="keys"></div></section>
+    </div>
+  </div>
+  <div class="patch" id="patch" role="tabpanel" aria-labelledby="tab-patch" hidden>
+    <div class="vers" id="vers"></div><section id="patchRight" aria-live="polite"></section>
+  </div>
+  <div id="bug" role="tabpanel" aria-labelledby="tab-bug" hidden>
+    <div class="find"><select id="bugPlace" aria-label="장소"></select><select id="bugMonth" aria-label="달"></select><input id="bugWord" type="search" placeholder="버그 찾기" aria-label="버그 찾기"><output id="bugCount"></output></div>
+    <div class="bugs" id="bugList"></div>
+  </div>
+</main>
+<dialog id="big"><img alt=""><p></p></dialog>
+
+<script>
+// 날짜별 기록. 순서는 상관없다. 하루면 from 만, 며칠이면 to 도 적는다 (달이나 해를 넘겨도 된다).
+// label 은 달력 칸에 들어가는 짧은 말(여덟 글자쯤), did 는 [곳, 한 일], photos 는 devlog/img/ 의 [파일 이름, 설명]. 첫 사진이 달력 칸에 보인다.
+// 곳: 놀이공원 온천마을 캠핑장 휴게소 도심 해변 농촌 집 차 캐릭터 동물 같이 하기 화면 전체
+// LOG_UPTO 는 여기까지 적었다는 표시다. 적을 때는 git log <이 커밋>..origin/main 에서 빠진 날을 모두 적고, 마지막 커밋으로 바꾼다.
+window.LOG_UPTO = '5585ba07';
+window.LOG = [
+  { from: '2026-12-16', to: '2026-12-19', label: '첫 웹 버전', title: '인터넷 브라우저로 만든 첫 버전', sum: '호수 하나에서 시작해, 도심에서 장을 보고 캠핑장까지 달려가는 게임이 됐어요.',
+    did: [['캠핑장', '텐트와 모닥불, 고기 굽기'], ['캠핑장', '보트와 낚시, 물고기 아홉 종'], ['차', '1인칭 운전과 내비게이션, 차 다섯 대'], ['차', '트렁크에 짐 싣기'], ['도심', '마트와 편의점에서 장보기'], ['휴게소', '고속도로와 휴게소'], ['온천마을', '상점가와 2층 료칸'], ['놀이공원', '놀이공원이 들어설 자리'], ['같이 하기', '친구와 같은 세계에서 놀기, 채팅']],
+    photos: [['web_camp', '웹 버전의 캠핑장']],
+    vs: [['놀이공원', 'park'], ['온천마을', 'onsen'], ['도심', 'city'], ['캠핑장', 'camp'], ['휴게소', 'rest']] },
+  { from: '2026-12-20', to: '2026-12-21', label: 'Unity로 이사', title: '게임 엔진을 Unity로 바꿈', sum: '더 크고 예쁘게 만들려고 웹 버전을 통째로 옮겼어요.',
+    did: [['전체', '땅과 길, 걷기, 운전, 가게, 캠핑, 낚시, 온천, 화면, 멀티를 모두 옮김'], ['온천마을', '산 음식을 자리에 앉아서 먹기']], photos: [] },
+  { from: '2026-12-23', label: '앉는 자세', title: '앉는 자세와 보트 바로잡기', sum: '의자를 뚫던 다리와 물에 잠기던 보트를 고쳤어요.',
+    did: [['캠핑장', '캠핑 의자에 맞춰 앉기'], ['캠핑장', '보트에 제대로 타기'], ['온천마을', '안마의자와 찻집 자리에 맞춰 앉기']], photos: [] },
+  { from: '2026-12-24', label: '놀이기구', title: '놀이기구 여섯 가지와 1인칭 시점', sum: '코지 랜드가 진짜 놀이공원이 된 날이에요. 모두 직접 탈 수 있어요.',
+    did: [['놀이공원', '한 바퀴 467m 롤러코스터'], ['놀이공원', '두 번 떨어지는 후룸라이드'], ['놀이공원', '바이킹, 자이로드롭, 대관람차, 범퍼카를 새로 만듦'], ['온천마을', '우동가게 새 건물'], ['차', '캠핑 밴과 2인승 자동차, 스쿠터를 새로 만듦'], ['캠핑장', '새 해먹과 손펌프'], ['전체', '걸을 때도 1인칭으로 보고, 바라본 물건을 집기'], ['전체', '이어진 강과 다리, 아치 터널']],
+    photos: [['coaster', '롤러코스터'], ['flume', '후룸라이드']] },
+  { from: '2026-12-25', label: '공원과 캠핑장', title: '넓어진 놀이공원, 새로 지은 캠핑장', sum: '놀이공원을 여덟 구역으로 나누고 캠핑장을 전부 다시 지었어요.',
+    did: [['놀이공원', '여덟 구역과 호수, 강'], ['놀이공원', '세계 여러 나라를 도는 AROUND THE WORLD'], ['놀이공원', '급류 래프팅과 야외공연장'], ['놀이공원', '역 여섯 곳을 도는 꼬마 기차'], ['캠핑장', '호숫가 데크 자리와 캠프 마트'], ['캠핑장', '호수를 한 바퀴 도는 찻길'], ['휴게소', '새 건물과 키오스크 주문']],
+    photos: [['wheel', '전망 언덕의 대관람차'], ['lake', '호숫가 데크'], ['now_rest', '새로 지은 휴게소']] },
+  { from: '2026-12-26', label: '온천과 화면', title: '새 이름과 새 화면, 온천마을 새 단장', sum: '게임 이름이 "느긋한 캠핑"에서 "느긋한 주말"로 바뀌었어요.',
+    did: [['화면', '새 타이틀 화면'], ['화면', '둥근 스티커 모양으로 모든 창을 바꿈'], ['화면', '구역별 그림 지도'], ['온천마을', '마을을 지나는 강과 폭포, 붉은 다리'], ['온천마을', '노천탕과 새 족욕장'], ['놀이공원', '회전목마와 나무 위를 달리는 열차'], ['놀이공원', '밤 조명'], ['캠핑장', '새 도로와 오두막 계단'], ['전체', '가게 직원과 줄 서서 노는 손님'], ['전체', '화면이 뚝뚝 끊기던 것을 줄임']],
+    photos: [['carousel', '밤의 회전목마'], ['onsen_dusk', '노을 지는 온천마을'], ['title', '타이틀 화면']] },
+  { from: '2026-12-27', label: '해변과 친구', title: '친구와 같이 하기, 해변과 농촌', sum: '멀리 있는 친구도 숫자 코드 하나로 들어올 수 있게 됐어요.',
+    did: [['같이 하기', '숫자 여섯 자리 코드로 방에 들어가기, 최대 여덟 명'], ['같이 하기', '친구 목록과 친구 차 같이 타기'], ['해변', '솔바람 해변과 바다 다리, 등대'], ['해변', '들어가서 쓰는 가게 다섯 곳'], ['농촌', '내 밭에서 작물 여섯 가지 키우기'], ['놀이공원', '잠수함과 언덕 루지'], ['놀이공원', '자전거와 킥보드 대여소, 왕궁 모양 정문'], ['캐릭터', '걷기와 뛰기, 먹는 동작을 다시 만듦'], ['전체', '알바와 배달로 돈 벌기, 가계부']],
+    photos: [['beach', '솔바람 해변'], ['farm', '내 밭'], ['room', '방 만들기']] },
+  { from: '2026-12-28', label: '새 도심과 집', title: '새로 지은 도심, 살 수 있는 집', sum: '도심을 헐고 굽은 길과 개울이 있는 소도시로 다시 지었어요.',
+    did: [['도심', '건물 315채, 들어갈 수 있는 가게 26곳'], ['집', '고시원, 원룸, 아파트, 2층 주택'], ['집', '가구를 사서 꾸미기'], ['차', '차 다섯 대를 새로 만듦'], ['차', '내비에서 목적지 검색'], ['캐릭터', '머리와 옷, 소품을 따로 갈아입는 옷장'], ['휴게소', '전기차 충전, 넣은 만큼 내는 주유'], ['농촌', '농촌 가게와 도구 업그레이드'], ['전체', '새 나무 1만 9천 그루'], ['전체', '새 햇살과 안개, 물 반사, 밤 불빛']],
+    photos: [['city_night', '밤의 도심'], ['home', '아파트 꾸미기'], ['cars', '캠핑카 대리점']] },
+  { from: '2026-12-29', label: '캐릭터와 직업', title: '새 캐릭터, 애완동물, 직업', sum: '캐릭터를 새로 만들고, 동물을 키우고, 출근도 할 수 있게 됐어요.',
+    did: [['캐릭터', '새 얼굴, 머리 11가지, 눈 8가지'], ['캐릭터', '옷과 소품 44가지, 색 바꾸기'], ['캐릭터', '출근하면 저절로 갈아입는 직업복'], ['동물', '보호소에서 새끼를 데려와 키우기'], ['동물', '강아지 여덟 종과 용품점'], ['도심', '소방관, 경찰관, 택시기사, 요리사, 한의사, 프로그래머'], ['도심', '직업 훈련소와 옷가게 여섯 곳'], ['집', '가구 54가지, 내가 찍은 사진으로 액자 만들기'], ['온천마을', '대온천 안팎을 새로 지음'], ['같이 하기', '다 같이 자야 밤이 넘어감'], ['화면', '로딩 화면과 장갑 커서, 새 글꼴'], ['전체', '비 오는 날, 흘러가는 구름과 바람, 새 소리']],
+    photos: [['outfit', '새 캐릭터와 옷 고르기'], ['pet_adopt', '유기동물 보호소'], ['pet_ham', '집에 온 햄스터'], ['hair', '위가 시안 그림, 아래가 게임 속 모형'], ['firetruck', '소방차 시안'], ['bath', '새 대온천의 밤']] },
+  { from: '2026-12-30', label: '버그 신고', title: '버그 신고 키 F2', sum: '게임을 하다 F2를 누르면 화면과 위치가 함께 저장돼요.',
+    did: [['화면', '버그 신고 창, Esc 메뉴에서도 열기'], ['도심', '밤에 가게 안 사람이 어둡던 것을 고침'], ['전체', '개발기와 버그 수정 목록 페이지']],
+    photos: [['bug', '버그 신고 창']] },
+];
+// 패치노트. 새 버전을 맨 위에 더한다. ver 는 게임 버전(유니티 Player 설정의 Version)과 같게 쓴다.
+// 0.1.0 → 0.1.1 은 고친 것 위주, 0.1.0 → 0.2.0 은 새로 생긴 것이 있을 때. 빈 칸(add, better, fix)은 화면에 안 나온다.
+window.PATCHES = [
+  { ver: '0.1.0', date: '2026-12-30', title: '버전을 매기기 시작한 첫 판', photo: 'title',
+    add: ['도심, 휴게소, 놀이공원, 온천마을, 캠핑장, 해변, 농촌까지 일곱 곳', '차 다섯 대로 돌아다니기, 친구 차 같이 타기', '숫자 여섯 자리 코드로 친구와 같이 하기, 최대 여덟 명', '집 네 등급과 가구 54가지', '직업 여섯 가지와 알바, 배달', '애완동물 키우기', '낚시, 요리, 농사', '캐릭터 꾸미기와 옷가게 여섯 곳', '버그 신고 키 F2'],
+    better: [], fix: ['밤에 가게 안 사람만 어둡던 것'] },
+];
+</script>
+<script>
+// 버그 수정 목록. 손으로 고치지 말고 tools/devlog/fixed.mjs 로 더한다. 한 줄이 버그 하나.
+window.BUGS = [
+{"date":"2026-12-30","place":"도심","bug":"밤에 가게에 들어가면 방은 밝은데 사람만 어두움","fix":"가게 안에서는 사람과 동물, 손에 든 물건도 방의 불빛을 받게 했어요."},
+{"date":"2026-12-29","place":"전체","bug":"겹치거나 깜박이고, 모양이 잘못된 곳들","fix":"모든 구역을 돌며 약 140가지를 고쳤어요."},
+{"date":"2026-12-29","place":"캠핑장","bug":"캠핑장 마트에서 물건을 못 삼","fix":"다시 살 수 있어요."},
+{"date":"2026-12-29","place":"전체","bug":"라디오를 켜면 화면이 0.5초 멈춤","fix":"0.01초로 줄여서 멈춤이 느껴지지 않아요."},
+{"date":"2026-12-29","place":"온천마을","bug":"온천 2층에서 이불과 어긋나게 누움","fix":"이불에 맞춰 누워요."},
+{"date":"2026-12-28","place":"도심","bug":"1인칭에서 가게 벽과 바닥이 자글거림","fix":"자글거리게 만들던 구석 그늘 효과를 뺐어요."},
+{"date":"2026-12-27","place":"해변","bug":"회전교차로에서 해변 쪽 길이 유턴처럼 꺾이고 투명 벽이 있음","fix":"길을 완만하게 다시 잇고 투명 벽을 없앴어요."},
+{"date":"2026-12-27","place":"전체","bug":"뛰면서 E를 누르면 자주 안 눌림","fix":"누르는 순간 실행되고, 조금 이르거나 지나쳐도 인정돼요."},
+{"date":"2026-12-27","place":"전체","bug":"걷거나 뛸 때 옷이 뚫림","fix":"밑단과 허리, 치마가 몸을 따라 움직여요."},
+{"date":"2026-12-27","place":"놀이공원","bug":"내린 루지 카트가 기다리는 카트와 겹침","fix":"카트가 간격을 두고 줄을 서요."},
+{"date":"2026-12-27","place":"놀이공원","bug":"잠수함 손님 줄이 멈춤","fix":"일행이 통로 건너 옆자리에도 나눠 앉아요."},
+{"date":"2026-12-27","place":"도심","bug":"놀이기구 전구가 도심 하늘에 떠 있음","fix":"전구를 기구에 다시 붙였어요."},
+{"date":"2026-12-27","place":"놀이공원","bug":"잠수함 문틈으로 밖이 보임","fix":"안쪽 문틀과 창유리를 만들어 넣었어요."},
+{"date":"2026-12-27","place":"놀이공원","bug":"숲속 열차의 레일 받침과 바닥이 깜박임","fix":"같은 자리에 겹쳐 있던 면을 뗐어요."},
+{"date":"2026-12-27","place":"놀이공원","bug":"숲속 마을역 안내 표지판에 구멍","fix":"화살 팻말 끝을 메웠어요."},
+{"date":"2026-12-27","place":"놀이공원","bug":"중앙 다리 쪽에 울타리가 없음","fix":"다리 사이 섬 양옆에 난간을 세웠어요."},
+{"date":"2026-12-27","place":"놀이공원","bug":"자이로드롭 안전바가 몸과 안 맞음","fix":"가슴과 배 앞으로 내려오게 새로 만들었어요."},
+{"date":"2026-12-27","place":"놀이공원","bug":"사진사 옆이 투명 벽에 막힘","fix":"옛 매점이 남긴 투명 벽 일곱 곳을 없앴어요."},
+{"date":"2026-12-27","place":"놀이공원","bug":"회전목마 손님이 출구에서 줄을 서고 서로 겹침","fix":"정문 쪽으로 줄을 서고, 탈 때도 순서를 지켜요."},
+{"date":"2026-12-27","place":"놀이공원","bug":"열차 역 승강장이 울타리로 막혀 있음","fix":"열차가 서 있는 동안 안전문이 내려가요."},
+{"date":"2026-12-26","place":"온천마을","bug":"계단 옆 돌벽이 깜박임","fix":"겹쳐 있던 벽을 길이에 맞게 다시 놓았어요."},
+{"date":"2026-12-26","place":"온천마을","bug":"다리와 하얀 벽이 겹침","fix":"다리 밑을 지나는 돌담을 낮췄어요."},
+{"date":"2026-12-26","place":"온천마을","bug":"물길의 하얀 돌담이 끊어짐","fix":"굽은 곳까지 끊김 없이 이었어요."},
+{"date":"2026-12-26","place":"온천마을","bug":"입구 자판기가 길을 막음","fix":"탈의실 앞 자판기를 치웠어요."},
+{"date":"2026-12-26","place":"온천마을","bug":"계단 옆에 구멍이 있음","fix":"큰길 두 곳과 신사 계단의 틈을 메웠어요."},
+{"date":"2026-12-26","place":"온천마을","bug":"엉뚱한 곳에서 운세가 뽑힘","fix":"신사 앞에 뽑기 통을 다시 세웠어요."},
+{"date":"2026-12-26","place":"온천마을","bug":"찻집 바 자리에 앉을 수 없음","fix":"음식에 가려도 자리가 잡혀요."},
+{"date":"2026-12-26","place":"캠핑장","bug":"캠프 마트에서 장작과 아이스크림이 안 담김","fix":"다시 담을 수 있어요."},
+{"date":"2026-12-26","place":"휴게소","bug":"커피를 받으면 1인칭에서 손과 컵이 따로 보임","fix":"손이 컵과 식판을 쥐어요."},
+{"date":"2026-12-26","place":"차","bug":"계기판에 연료가 없고 내비가 가려짐","fix":"연료와 배터리를 보여 주고 내비 자리를 옮겼어요."},
+{"date":"2026-12-26","place":"차","bug":"1인칭에서 창문 테두리가 깜박임","fix":"차마다 겹쳐 있던 면을 없앴어요."},
+{"date":"2026-12-26","place":"도심","bug":"도심 차들이 차선을 안 지킴","fix":"차선 가운데를 따라 달려요."},
+{"date":"2026-12-25","place":"휴게소","bug":"정문 문턱에서 걸음이 막힘","fix":"걸리지 않고 들어가요."},
+{"date":"2026-12-25","place":"놀이공원","bug":"벤치에 앉으면 엉덩이가 뜸","fix":"벤치 높이에 맞춰 앉아요."},
+{"date":"2026-12-23","place":"캠핑장","bug":"보트가 물에 잠기고 탄 사람이 파묻힘","fix":"앉는 자리를 올리고 배 바닥 색을 바로잡았어요."}
+];
+</script>
+<script>
+// 다운로드. url 이 비어 있으면 "준비 중"으로 보인다. ver 는 PATCHES 맨 위와 같게 쓴다.
+const DOWNLOAD = { ver: '0.1.0', url: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.1.0/CozyWeekend-0.1.0.zip', size: '1.2GB' };
+// 홈의 곳: [이름, 사진, 한마디]
+const STOPS = [
+  ['도심', 'city_night', '마트에서 장을 보고, 내 집을 꾸미고, 출근도 해요.'],
+  ['휴게소', 'now_rest', '달리다 배고프면 들러서 먹고, 차도 충전해요.'],
+  ['놀이공원', 'carousel', '롤러코스터와 후룸라이드, 대관람차를 직접 타요.'],
+  ['온천마을', 'onsen_dusk', '유카타로 갈아입고 노천탕에 몸을 담가요.'],
+  ['캠핑장', 'lake', '텐트를 치고, 모닥불에 고기를 굽고, 호수에서 낚시해요.'],
+  ['해변', 'beach', '모래사장을 걷고, 바닷가 가게 다섯 곳에 들러요.'],
+  ['농촌', 'farm', '내 밭에 작물 여섯 가지를 심고 키워요.'],
+];
+const FUN = [
+  ['flume', '놀이기구는 직접 타요', '467m 롤러코스터와 두 번 떨어지는 후룸라이드가 기다려요.'],
+  ['outfit', '나처럼 꾸며요', '머리 11가지, 옷과 소품 44가지. 색도 바꿀 수 있어요.'],
+  ['pet_ham', '동물을 데려와 키워요', '보호소에서 새끼를 만나 집으로 데려와요.'],
+  ['cars', '마음에 드는 차로 떠나요', '작은 스쿠터부터 캠핑카까지 다섯 대가 있어요.'],
+  ['room', '친구를 불러요', '여섯 자리 코드만 알려 주면 최대 여덟 명이 같은 세계에서 놀아요.'],
+  ['home', '집을 꾸며요', '고시원에서 2층 주택까지, 가구 54가지로 채워요.'],
+];
+// 게임 안 조작 안내와 같다
+const KEYS = [
+  ['걸을 때', ['W A S D', '걷기'], ['Shift', '달리기'], ['Space', '점프'], ['E', '쓰기, 집기'], ['E 꾹', '접기, 내리기'], ['1 ~ 5', '가방 물건'], ['V', '시점']],
+  ['운전할 때', ['W S', '앞, 뒤'], ['A D', '핸들'], ['Space', '브레이크'], ['E 꾹', '시동'], ['Z C', '깜빡이'], ['X', '비상등'], ['H', '경적']],
+  ['언제든', ['Tab', '메뉴'], ['I', '가방'], ['M', '지도'], ['N', '목적지'], ['Enter', '채팅'], ['Esc', '설정'], ['F2', '버그 신고']],
+];
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter((k) => k != null)); return e; };
+const btn = (cls, go, ...kids) => { const b = el('button', cls, ...kids); b.type = 'button'; b.onclick = go; return b; };
+const pic = (f) => { const i = el('img'); i.src = f.includes('/') ? f : `img/${f}.jpg`; i.alt = ''; return i; };
+
+// 날짜는 'YYYY-MM-DD' 글자로만 다룬다. 글자 순서가 곧 날짜 순서다.
+const p2 = (n) => String(n).padStart(2, '0'), iso = (y, m, d) => `${y}-${p2(m)}-${p2(d)}`, ym = (s) => s.slice(0, 7);
+const lastDay = (y, m) => new Date(y, m, 0).getDate(), weekday = (y, m, d) => new Date(y, m - 1, d).getDay();
+const step = (k, n) => { const [y, m] = k.split('-').map(Number), t = y * 12 + m - 1 + n; return `${Math.floor(t / 12)}-${p2(t % 12 + 1)}`; };
+const say = (s) => { const [y, m, d] = s.split('-').map(Number); return { y, m, d, full: `${y}년 ${m}월 ${d}일` }; };
+const range = (e) => { const a = say(e.from), b = say(e.to); return e.from === e.to ? a.full : a.y !== b.y ? `${a.full} ~ ${b.full}` : a.m !== b.m ? `${a.full} ~ ${b.m}월 ${b.d}일` : `${a.y}년 ${a.m}월 ${a.d}~${b.d}일`; };
+const now = new Date(), today = iso(now.getFullYear(), now.getMonth() + 1, now.getDate());
+
+// 기록 + 기록은 없고 버그만 고친 날
+const days = LOG.map((e) => ({ ...e, to: e.to || e.from }));
+for (const d of new Set(BUGS.map((b) => b.date))) if (!days.some((e) => e.from <= d && d <= e.to)) days.push({ from: d, to: d, title: '버그 고친 날', did: [], photos: [], only: true });
+days.sort((a, b) => a.from < b.from ? -1 : 1);
+const bugsOf = (e) => BUGS.filter((b) => e.from <= b.date && b.date <= e.to);
+const inMonth = (k) => days.filter((e) => ym(e.from) <= k && k <= ym(e.to));
+const newest = days[days.length - 1], firstMonth = ym(days[0].from), lastMonth = ym(newest.to) > ym(today) ? ym(newest.to) : ym(today);
+
+let month = ym(newest.to), picked = newest, yearOpen = false, year = 0, ver = PATCHES[0].ver;
+
+// 사진 크게 보기
+const big = $('big'); big.onclick = () => big.close();
+const zoom = (cls, f, text, ...kids) => { const b = btn(cls, () => { big.querySelector('img').src = pic(f).src; big.querySelector('img').alt = text; big.querySelector('p').textContent = text; big.showModal(); }, pic(f), ...kids); b.setAttribute('aria-label', `${text} 크게 보기`); return b; };
+const thumbs = (list) => list.length ? el('div', 'thumbs', ...list.map(([f, t]) => zoom('', f, t, t))) : null;
+
+const go = (kind, v) => { const h = `#${kind}=${encodeURIComponent(v)}`; if (location.hash === h) route(); else location.hash = h; };
+const toBugs = (place, mon) => { $('bugPlace').value = place; $('bugMonth').value = mon; $('bugWord').value = ''; go('bug', place); };
+
+// 홈
+let stop = '놀이공원';
+function drawHome() {
+  const s = STOPS.find((x) => x[0] === stop); $('goPic').src = pic(s[1]).src; $('goPic').alt = `게임 속 ${s[0]}`; $('goName').textContent = s[0]; $('goText').textContent = s[2];
+  for (const b of $('stops').children) b.setAttribute('aria-pressed', b.textContent === stop);
+}
+$('stops').append(...STOPS.map(([k, f]) => btn('', () => { stop = k; drawHome(); }, pic(f), el('span', '', k))));
+$('doList').append(...FUN.map(([f, t, d]) => zoom('', f, t, el('b', '', t), el('span', '', d))));
+for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => { location.hash = b.dataset.go; scrollTo(0, 0); };
+
+// 다운로드
+$('downVer').textContent = DOWNLOAD.ver; $('downInfo').textContent = ['윈도우 64비트', '무료', DOWNLOAD.size].filter(Boolean).join(', ');
+if (DOWNLOAD.url) $('downGo').href = DOWNLOAD.url; else { $('downGo').textContent = '준비 중이에요'; $('downGo').classList.add('wait'); }
+$('keys').append(...KEYS.map(([t, ...list]) => el('div', '', el('b', '', t), el('dl', '', ...list.map(([k, d]) => el('div', '', el('dt', '', ...(k.includes('꾹') || k.includes('~') ? [k] : k.split(' ')).map((x) => el('kbd', '', x))), el('dd', '', d)))))));
+
+// 달력
+function drawMonth() {
+  const [y, m] = month.split('-').map(Number); $('cal').hidden = yearOpen; $('year').hidden = !yearOpen; $('name').setAttribute('aria-expanded', yearOpen);
+  if (yearOpen) return drawYear();
+  $('name').textContent = `${y}년 ${m}월`; $('name').title = '한 해 보기';
+  $('prev').disabled = month <= firstMonth; $('next').disabled = month >= lastMonth; $('prev').ariaLabel = '이전 달'; $('next').ariaLabel = '다음 달';
+  const c = $('cal'); c.replaceChildren(...[...'일월화수목금토'].map((w) => el('div', 'week jua', w)));
+  const end = lastDay(y, m);
+  for (let d = 1; d <= end;) {
+    const s = iso(y, m, d), wd = weekday(y, m, d), e = days.find((x) => x.from <= s && s <= x.to); let cell, span = 1;
+    if (e) { // 이어진 날은 한 칸으로. 주나 달이 끝나면 거기서 나눈다
+      while (d + span <= end && wd + span < 7 && iso(y, m, d + span) <= e.to) span++;
+      const f = e.photos[0], z = d + span - 1, n = bugsOf(e).length;
+      cell = btn(`cell ${e.only ? 'bug' : 'has'}${e === picked ? ' on' : ''}${e.from < s ? ' more-l' : ''}${e.to > iso(y, m, z) ? ' more-r' : ''}`, () => { keep = true; go("day", e.from); }, f && pic(f[0]), el('span', 'n', span > 1 ? `${d}~${z}` : d), el('span', 't', e.only ? `버그 ${n}개` : e.label));
+      cell.setAttribute('aria-label', `${range(e)} ${e.title}`); cell.setAttribute('aria-pressed', e === picked);
+    } else cell = el('div', `cell${s === today ? ' today' : ''}`, el('span', 'n', d));
+    if (d === 1) cell.style.gridColumn = `${wd + 1} / span ${span}`; else if (span > 1) cell.style.gridColumn = `span ${span}`;
+    c.append(cell); d += span;
+  }
+}
+function drawYear() {
+  const ys = [firstMonth, lastMonth].map((k) => +k.slice(0, 4)); $('name').textContent = `${year}년`; $('name').title = '달력으로 돌아가기';
+  $('prev').disabled = year <= ys[0]; $('next').disabled = year >= ys[1]; $('prev').ariaLabel = '이전 해'; $('next').ariaLabel = '다음 해';
+  $('year').replaceChildren(...Array.from({ length: 12 }, (_, i) => {
+    const k = `${year}-${p2(i + 1)}`, list = inMonth(k), f = [...list].reverse().map((e) => e.photos[0]).find(Boolean);
+    const t = btn(`tile${list.length ? ' has' : ''}${k === month ? ' on' : ''}`, () => { yearOpen = false; showMonth(k); }, f && pic(f[0]), el('span', 't', `${i + 1}월`, list.length ? el('small', '', `기록 ${list.length}개`) : null)); t.disabled = !list.length && (k < firstMonth || k > lastMonth); return t;
+  }));
+}
+function showMonth(k) { month = k; const list = inMonth(k), e = list.includes(picked) ? picked : list[list.length - 1]; if (e) { picked = e; keep = true; go('day', e.from); } else { picked = null; drawMonth(); drawDay(); } }
+let keep = false; // 달을 넘겨서 고른 것이면 그 달에 머문다 (달을 걸친 기록)
+$('name').onclick = () => { yearOpen = !yearOpen; year = +month.slice(0, 4); drawMonth(); };
+$('prev').onclick = () => yearOpen ? (year--, drawMonth()) : showMonth(step(month, -1));
+$('next').onclick = () => yearOpen ? (year++, drawMonth()) : showMonth(step(month, 1));
+
+const rows = (list, head) => { const ul = el('ul', 'did'); let last, box; for (const [k, t] of list) { if (k !== last) { box = el('ul'); ul.append(el('li', '', head(k), box)); last = k; } box.append(el('li', '', t)); } return ul; };
+function drawDay() {
+  const r = $('dayRight'), e = picked; if (!e) return r.replaceChildren(el('p', 'none', '이 달에는 기록이 없어요.'));
+  const i = days.indexOf(e), n = bugsOf(e).length, [lead, ...rest] = e.photos;
+  const arrow = (cls, x, name) => { const b = btn(`arrow ${cls}`, () => go('day', x.from)); b.disabled = !x; b.ariaLabel = name; return b; };
+  const head = (k) => el('span', 'p', k);
+  r.replaceChildren(...[e.vs ? compare(e.vs) : lead && zoom('lead', lead[0], lead[1]), el('div', 'when jua', el('span', '', range(e)), el('span', '', arrow('prev', days[i - 1], '이전 기록'), arrow('next', days[i + 1], '다음 기록'))), el('h2', '', e.title), e.sum && el('p', 'sum', e.sum),
+    e.only ? rows(bugsOf(e).map((b) => [b.place, b.bug]), head) : rows(e.did, head), thumbs(e.vs ? e.photos : rest), n && !e.only ? btn('link', () => toBugs('모든 장소', ym(e.from) === ym(e.to) ? ym(e.from) : '모든 달'), `이때 고친 버그 ${n}개 보기`) : null].filter(Boolean));
+}
+
+// 그때와 지금: 같은 자리 사진 두 장을 밀어서 비교
+function compare(list) {
+  const a = el('img'), b = el('img', 'then'), s = el('input'), box = el('div', 'vs', a, b, s, el('i'), el('b', '', '12월 19일'), el('b', '', '지금')), pick = el('div', 'spots');
+  s.type = 'range'; s.min = 0; s.max = 100; s.step = .1; s.value = 50; s.ariaLabel = '그때와 지금 비교하기'; s.oninput = () => box.style.setProperty('--p', s.value + '%');
+  const show = (k, f) => { a.src = `img/now_${f}.jpg`; b.src = `img/then_${f}.jpg`; a.alt = `지금의 ${k}`; b.alt = `12월 19일의 ${k}`; for (const x of pick.children) x.setAttribute('aria-pressed', x.textContent === k); };
+  for (const [k, f] of list) pick.append(btn('', () => show(k, f), k)); show(...list[0]); return el('div', '', box, pick);
+}
+
+// 패치노트
+function drawPatch() {
+  $('vers').replaceChildren(...PATCHES.map((p) => { const b = btn('', () => go('patch', p.ver), p.ver, el('small', '', say(p.date).full)); b.setAttribute('aria-pressed', p.ver === ver); return b; }));
+  const p = PATCHES.find((x) => x.ver === ver), part = (name, list) => list?.length ? [el('h3', '', name), el('ul', '', ...list.map((t) => el('li', '', t)))] : [];
+  $('patchRight').replaceChildren(el('div', 'ver jua', p.ver), el('div', 'when jua', el('span', '', say(p.date).full)), el('h2', '', p.title), ...(p.photo ? [zoom('lead', p.photo, p.title)] : []), ...part('새로 생긴 것', p.add), ...part('좋아진 것', p.better), ...part('고친 것', p.fix));
+}
+
+// 버그 수정
+const fill = (id, all, list) => $(id).replaceChildren(...[all, ...list].map((x) => { const o = el('option', '', x[1] || x); o.value = x[1] ? x[0] : x; return o; }));
+const count = (k) => BUGS.filter((b) => b.place === k).length;
+fill('bugPlace', ['모든 장소', '모든 장소'], [...new Set(BUGS.map((b) => b.place))].sort((a, b) => count(b) - count(a)).map((k) => [k, `${k} (${count(k)})`]));
+fill('bugMonth', ['모든 달', '모든 달'], [...new Set(BUGS.map((b) => ym(b.date)))].sort().reverse().map((k) => [k, `${+k.slice(0, 4)}년 ${+k.slice(5)}월`]));
+function drawBugs() {
+  const p = $('bugPlace').value, m = $('bugMonth').value, w = $('bugWord').value.trim();
+  const list = BUGS.filter((b) => (p === '모든 장소' || b.place === p) && (m === '모든 달' || ym(b.date) === m) && (!w || `${b.place} ${b.bug} ${b.fix}`.includes(w))).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+  $('bugCount').textContent = `${list.length}개`; const out = []; let last, ul;
+  for (const b of list) { if (b.date !== last) { out.push(el('h3', '', say(last = b.date).full), ul = el('ul')); } ul.append(el('li', '', el('span', 'p', b.place), el('span', '', b.bug), el('span', 'fix', b.fix), b.photo && zoom('', b.photo, b.bug))); }
+  $('bugList').replaceChildren(...(out.length ? out : [el('p', 'none', '찾는 버그가 없어요. 장소나 달을 바꿔 보세요.')]));
+}
+$('bugPlace').onchange = () => go('bug', $('bugPlace').value); $('bugMonth').onchange = $('bugWord').oninput = drawBugs;
+
+// 주소 끝(#day=…)이 지금 보는 것. 뒤로 가기가 된다
+const TABS = ['home', 'day', 'patch', 'bug', 'down'];
+function route() {
+  const [kind, v] = decodeURIComponent(location.hash.slice(1)).split('='), tab = TABS.includes(kind) ? kind : 'home';
+  for (const t of TABS) { $(t).hidden = t !== tab; $('tab-' + t).setAttribute('aria-selected', t === tab); }
+  if (tab === 'home') drawHome();
+  if (tab === 'day') { const e = days.find((x) => x.from === v); picked = e || newest; if (!(keep && inMonth(month).includes(picked)) && !(inMonth(month).includes(picked) && ym(picked.from) === month)) month = ym(picked.from); keep = false; yearOpen = false; drawMonth(); drawDay(); }
+  if (tab === 'patch') { if (PATCHES.some((p) => p.ver === v)) ver = v; drawPatch(); }
+  if (tab === 'bug') { if (v && [...$('bugPlace').options].some((o) => o.value === v)) $('bugPlace').value = v; drawBugs(); }
+}
+for (const t of ['home', 'down']) $('tab-' + t).onclick = () => { location.hash = t; }; $('tab-day').onclick = () => go('day', (picked || newest).from); document.querySelector('h1 a').onclick = () => scrollTo(0, 0); $('tab-patch').onclick = () => go('patch', ver); $('tab-bug').onclick = () => go('bug', $('bugPlace').value);
+addEventListener('hashchange', route);
+addEventListener('keydown', (e) => { // ← → 로 앞뒤 기록
+  if ($('day').hidden || big.open || yearOpen || !picked || e.ctrlKey || e.altKey || e.metaKey) return; const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key], x = d && days[days.indexOf(picked) + d]; if (x) go('day', x.from);
+});
+route();
+</script>
+</body>
+</html>
