@@ -241,6 +241,10 @@ window.LOG = [
 // 패치노트. 새 버전을 맨 위에 더한다. ver 는 게임 버전(유니티 Player 설정의 Version)과 같게 쓴다.
 // 0.1.0 → 0.1.1 은 고친 것 위주, 0.1.0 → 0.2.0 은 새로 생긴 것이 있을 때. 빈 칸(add, better, fix)은 화면에 안 나온다.
 window.PATCHES = [
+  { ver: '0.2.0', date: '2026-12-30', title: '버그 신고를 보낼 수 있어요',
+    add: ['F2로 쓴 버그 신고가 만든 사람에게 바로 감', '인터넷이 끊겨 있으면 다음에 켤 때 다시 보냄'],
+    better: ['저장 파일을 날짜별로 백업하고, 깨지면 백업으로 되살림', '저장에 실패하면 게임 안에서 알려 줌'],
+    fix: ['새로 지은 건물과 대온천에서 겹친 면이 깜박이던 것', '허공에 떠 있던 전깃줄'] },
   { ver: '0.1.0', date: '2026-12-30', title: '버전을 매기기 시작한 첫 판', photo: 'title',
     add: ['도심, 휴게소, 놀이공원, 온천마을, 캠핑장, 해변, 농촌까지 일곱 곳', '차 다섯 대로 돌아다니기, 친구 차 같이 타기', '숫자 여섯 자리 코드로 친구와 같이 하기, 최대 여덟 명', '집 네 등급과 가구 54가지', '직업 여섯 가지와 알바, 배달', '애완동물 키우기', '낚시, 요리, 농사', '캐릭터 꾸미기와 옷가게 여섯 곳', '버그 신고 키 F2'],
     better: [], fix: ['밤에 가게 안 사람만 어둡던 것'] },
@@ -288,7 +292,7 @@ window.BUGS = [
 </script>
 <script>
 // 다운로드. url 이 비어 있으면 "준비 중"으로 보인다. ver 는 PATCHES 맨 위와 같게 쓴다.
-const DOWNLOAD = { ver: '0.1.0', url: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.1.0/CozyWeekend-0.1.0.zip', size: '1.2GB' };
+const DOWNLOAD = { ver: '0.2.0', url: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.2.0/CozyWeekend-0.2.0.zip', size: '1.2GB' };
 // 홈의 곳: [이름, 사진, 한마디]
 const STOPS = [
   ['도심', 'city_night', '마트에서 장을 보고, 내 집을 꾸미고, 출근도 해요.'],
