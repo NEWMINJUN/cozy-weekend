@@ -8,10 +8,11 @@
 <meta property="og:title" content="구름시 뭉게동">
 <meta property="og:description" content="오늘은 뭐 할까요? 무료로 받아서 친구랑 같이 놀아요.">
 <meta property="og:image" content="https://newminjun.github.io/cozy-weekend/img/title_mungge.jpg">
-<link rel="icon" href="img/van.png">
+<link rel="icon" href="img/icon.svg">
 <style>
 @font-face { font-family: Jua; src: url(jua.ttf); font-display: block; }
-:root { --bg: #fdfdfb; --pale: #eff5f0; --line: #dfeae1; --ink: #1d3a2d; --soft: #56705f; --green: #1c7549; --sun: #ffc83a; }
+/* 새 로고의 색: sign 표지판, cloud 구름 글자 둘레, ink 짙은 테두리. sun 은 다운로드 단추와 사진 위에서 고른 칸에만 쓴다. */
+:root { --bg: #fff; --pale: #eaf4fb; --line: #cfe3f2; --ink: #1b3f66; --soft: #4b6884; --sign: #2f76bd; --cloud: #4f94d3; --sun: #ffc83a; --side: clamp(16px, 3vw, 44px); --edge: max(var(--side), calc(50vw - 656px)); }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-padding-top: 240px; }
 [hidden] { display: none !important; }
@@ -21,85 +22,87 @@ button { border: 0; padding: 0; background: none; color: inherit; font-size: inh
 button:disabled { cursor: default; opacity: .28; }
 img { display: block; max-width: 100%; }
 ul { list-style: none; padding: 0; }
-:focus-visible { outline: 4px solid var(--green); outline-offset: 2px; }
+:focus-visible { outline: 4px solid var(--sign); outline-offset: 2px; }
 
-header { border-bottom: 5px solid var(--green); }
-.top { max-width: 1400px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 44px); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.top img { height: 84px; margin: 12px 0; }
-.tabs { display: flex; align-self: flex-end; gap: clamp(18px, 3vw, 44px); }
-.tabs button { padding: 14px 2px 12px; font-size: clamp(20px, 2vw, 25px); color: var(--soft); border-bottom: 7px solid transparent; }
-.tabs button[aria-selected=true] { color: var(--ink); border-color: var(--sun); }
+/* 표지판: 지금 있는 곳을 알려 준다 (고른 탭, 고른 큰 버전, 지도에서 고른 곳) */
+.tabs button[aria-selected=true], .vers .main[aria-pressed=true], .place[aria-pressed=true] span { background: var(--sign); color: #fff; box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px #fff; outline: 3px solid var(--ink); outline-offset: -1px; }
 
-main { max-width: 1400px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 44px) 70px; }
+header { background: var(--pale); }
+.top { padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.top img { height: 76px; margin: 10px 0; }
+.tabs { display: flex; gap: clamp(4px, 1vw, 14px); }
+.tabs button { padding: 11px 20px 8px; border-radius: 13px; font-size: clamp(19px, 1.7vw, 23px); color: var(--ink); }
+.tabs button:not([aria-selected=true]):hover { background: #d5e9f8; }
+
+main { max-width: 1400px; margin: 0 auto; padding: 32px clamp(16px, 3vw, 44px) 70px; }
 .two { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 44px; align-items: start; }
 .left { position: sticky; top: 20px; }
 
-/* 홈 */
-.get { display: inline-block; padding: 15px 34px 12px; border-radius: 18px; background: var(--sun); color: var(--ink); font: 400 25px/1.3 Jua, "Malgun Gothic", sans-serif; text-decoration: none; border: 5px solid var(--ink); } .get:hover { background: #ffd666; } .get.wait { background: var(--pale); border-color: var(--line); color: var(--soft); }
-.go { position: relative; height: clamp(430px, calc(100vh - 290px), 820px); overflow: hidden; background: var(--green); }
-.go > img { width: 100%; height: 100%; object-fit: cover; }
-.say { position: absolute; top: clamp(24px, 6vh, 64px); left: max(clamp(16px, 3vw, 44px), calc(50vw - 656px)); }
-.say h2 { font-size: clamp(42px, 5.4vw, 82px); line-height: 1.16; color: #fff; -webkit-text-stroke: clamp(9px, 1vw, 15px) var(--ink); paint-order: stroke fill; margin-bottom: 26px; }
-.spot { position: absolute; left: max(clamp(16px, 3vw, 44px), calc(50vw - 656px)); bottom: 24px; max-width: min(560px, calc(100% - 32px)); padding: 12px 22px 11px; border-radius: 16px; background: #fff; } .spot b { display: block; font: 400 25px/1.3 Jua, sans-serif; color: var(--green); }
-.stops { max-width: 1400px; margin: 0 auto; padding: 18px clamp(16px, 3vw, 44px) 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
-.stops button { border-radius: 14px; overflow: hidden; background: var(--green); color: #fff; font-size: 19px; } .stops img { width: 100%; height: 78px; object-fit: cover; } .stops span { display: block; padding: 6px 0 4px; } .stops button[aria-pressed=true] { outline: 6px solid var(--sun); }
-.fun { max-width: 1400px; margin: 0 auto; padding: 74px clamp(16px, 3vw, 44px) 80px; } .fun h2 { font-size: clamp(31px, 3.4vw, 46px); line-height: 1.25; } .intro { max-width: 640px; margin: 10px 0 34px; font-size: 19px; }
-.do { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 38px 28px; } .do button { grid-column: span 5; text-align: left; font: inherit; cursor: zoom-in; } .do button:nth-child(4n + 1), .do button:nth-child(4n) { grid-column: span 7; }
-.do img { width: 100%; height: clamp(210px, 27vw, 380px); object-fit: cover; border-radius: 18px; } .do b { display: block; margin-top: 12px; font: 400 25px/1.35 Jua, sans-serif; } .do span { color: var(--soft); }
+/* 홈: 왼쪽 글, 오른쪽 그림 지도. 글은 그림 위에 얹지 않는다 (낮은 노트북 화면에서 겹쳤다) */
+.get { display: inline-block; padding: 14px 32px 11px; border-radius: 17px; background: var(--sun); color: var(--ink); font: 400 24px/1.3 Jua, "Malgun Gothic", sans-serif; text-decoration: none; border: 5px solid var(--ink); } .get:hover { background: #ffd666; } .get.wait { background: var(--pale); border-color: var(--line); color: var(--soft); }
+.town { display: grid; grid-template-columns: calc(var(--edge) + 390px) minmax(0, 1fr); height: clamp(572px, calc(100vh - 96px), 960px); }
+.side { display: flex; flex-direction: column; gap: 12px; padding: clamp(18px, 3.4vh, 44px) 30px clamp(16px, 3vh, 34px) var(--edge); overflow: auto; }
+.side h2 { font-size: clamp(32px, 2.9vw, 42px); line-height: 1.25; text-wrap: balance; } .side .shot { flex: 1 1 130px; min-height: 96px; max-height: 250px; width: 100%; object-fit: cover; border-radius: 16px; } .side .get { flex: none; align-self: start; margin-top: auto; } .side .link { align-self: start; margin: 0; font-size: 18px; }
+.dots li { position: relative; padding: 3px 0 3px 21px; } .dots li::before { content: ""; position: absolute; left: 0; top: 13px; width: 11px; height: 8px; border-radius: 5px; background: var(--cloud); }
+.map { position: relative; overflow: hidden; container-type: size; background: #d7eef5; } .paper { position: absolute; left: 50%; top: calc((100cqh - max(100cqh, 66.6cqw)) * .8); width: max(100cqw, 150.2cqh); aspect-ratio: 3 / 2; transform: translateX(-50%); background: url(img/map.jpg) center / 100% 100%; }
+.place { position: absolute; } .place span { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -20%); padding: 7px 17px 5px; border-radius: 12px; background: #fff; outline: 3px solid var(--ink); outline-offset: -1px; font-size: clamp(17px, 1.6vw, 23px); white-space: nowrap; } .place:hover span { background: #d5e9f8; } .place[aria-pressed=true]:hover span { background: var(--sign); } .place:focus-visible { outline: none; } .place:focus-visible span { outline: 4px solid var(--sun); }
+.fun { padding: 64px var(--edge) 80px; } .fun h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.25; } .intro { max-width: 660px; margin: 8px 0 34px; font-size: 18px; }
+.do { display: grid; grid-template-columns: 1fr 1fr; gap: 38px 44px; } .do li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 22px; align-items: start; } .do button { border-radius: 14px; overflow: hidden; cursor: zoom-in; } .do img { width: 100%; height: 150px; object-fit: cover; } .do h3 { font-size: 24px; margin-bottom: 3px; line-height: 1.3; }
 
 /* 다운로드 */
-.file { display: flex; align-items: center; gap: 28px; padding: 26px 34px; border-radius: 22px; background: #cfe9d5; } .file > img { width: 118px; } .file div { flex: 1; } .file h2 { font-size: 36px; line-height: 1.25; } .file h2 span { color: var(--green); }
-.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px 64px; margin-top: 34px; } .cols h3 { font-size: 25px; margin: 0 0 8px; color: var(--green); } .cols section > :not(h3) + h3 { margin-top: 30px; } .cols ol { padding-left: 24px; } .cols li + li { margin-top: 8px; } .small { font-size: 15px; color: var(--soft); } .small + .small { margin-top: 8px; } .small a { color: var(--green); }
+.file { display: flex; align-items: center; gap: 28px; padding: 26px 34px; border-radius: 22px; background: #d5e9f8; } .file > img { width: 150px; } .file div { flex: 1; } .file h2 { font-size: 36px; line-height: 1.25; } .file h2 span { color: var(--sign); }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px 64px; margin-top: 34px; } .cols h3 { font-size: 25px; margin: 0 0 8px; color: var(--sign); } .cols section > :not(h3) + h3 { margin-top: 30px; } .cols ol { padding-left: 24px; } .cols li + li { margin-top: 8px; } .small { font-size: 15px; color: var(--soft); } .small + .small { margin-top: 8px; } .small a { color: var(--sign); }
 .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 28px; } .keys b { font: 400 19px Jua, sans-serif; } .keys dl { display: grid; gap: 7px; margin: 10px 0 0; } .keys dl div { border-top: 2px solid var(--line); padding-top: 7px; } .keys dd { margin: 0; color: var(--soft); font-size: 16px; } .keys kbd { display: inline-block; min-width: 32px; margin-right: 4px; padding: 3px 8px 1px; border-radius: 8px; background: var(--ink); color: #fff; font: 400 16px/1.4 Jua, sans-serif; text-align: center; }
 
 /* 달 넘기기 */
 .month { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .month .name { font-size: 31px; padding: 4px 12px; border-radius: 12px; display: flex; align-items: center; gap: 10px; }
-.month .name::after { content: ""; width: 11px; height: 11px; border: solid var(--green); border-width: 0 4px 4px 0; transform: translateY(-3px) rotate(45deg); }
+.month .name::after { content: ""; width: 11px; height: 11px; border: solid var(--sign); border-width: 0 4px 4px 0; transform: translateY(-3px) rotate(45deg); }
 .month .name[aria-expanded=true]::after { transform: translateY(3px) rotate(225deg); }
 .month .name:hover, .arrow:not(:disabled):hover { background: var(--pale); }
 .arrow { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; }
-.arrow::before { content: ""; width: 13px; height: 13px; border: solid var(--green); border-width: 0 0 4px 4px; transform: translateX(3px) rotate(45deg); }
+.arrow::before { content: ""; width: 13px; height: 13px; border: solid var(--sign); border-width: 0 0 4px 4px; transform: translateX(3px) rotate(45deg); }
 .arrow.next::before { transform: translateX(-3px) rotate(225deg); }
 
 /* 달력 */
 .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
 .cal .week { text-align: center; color: var(--soft); font-size: 16px; }
-.cell { position: relative; height: clamp(84px, 13.2vh, 126px); border-radius: 12px; overflow: hidden; background: var(--pale); color: #7f9788; font: 400 18px/1.3 Jua, sans-serif; text-align: left; padding: 7px 11px; }
-.cell.today { color: var(--green); box-shadow: inset 0 0 0 3px #b9d6c2; }
-.cell.has { background: var(--green); color: #fff; }
+.cell { position: relative; height: clamp(84px, 13.2vh, 126px); border-radius: 12px; overflow: hidden; background: var(--pale); color: #6d8aa5; font: 400 18px/1.3 Jua, sans-serif; text-align: left; padding: 7px 11px; }
+.cell.today { color: var(--sign); box-shadow: inset 0 0 0 3px #a9cdea; }
+.cell.has { background: var(--sign); color: #fff; }
 .cell.has img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cell .n { position: absolute; top: 7px; left: 11px; font-size: 22px; } div.cell .n { font-size: 18px; }
-.cell.has img ~ .n { text-shadow: 0 0 5px rgb(10 40 25 / .85), 0 1px 2px rgb(10 40 25 / .9); }
-.cell .t { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 9px 3px; background: var(--green); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell.has img ~ .n { text-shadow: 0 0 5px rgb(12 34 60 / .85), 0 1px 2px rgb(12 34 60 / .9); }
+.cell .t { position: absolute; left: 0; right: 0; bottom: 0; padding: 5px 9px 3px; background: var(--sign); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cell.on { outline: 6px solid var(--sun); outline-offset: 0; z-index: 1; }
 .cell.more-l { border-top-left-radius: 0; border-bottom-left-radius: 0; } .cell.more-r { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.cell.bug { background: #dcebdf; color: var(--ink); } .cell.bug .t { background: none; color: var(--soft); }
+.cell.bug { background: #d5e9f8; color: var(--ink); } .cell.bug .t { background: none; color: var(--soft); }
 
 /* 한 해 */
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.tile { position: relative; height: clamp(108px, 17vh, 158px); border-radius: 14px; overflow: hidden; background: var(--pale); color: #7f9788; text-align: left; }
-.tile.has { background: var(--green); color: #fff; }
+.tile { position: relative; height: clamp(108px, 17vh, 158px); border-radius: 14px; overflow: hidden; background: var(--pale); color: #6d8aa5; text-align: left; }
+.tile.has { background: var(--sign); color: #fff; }
 .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tile .t { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 13px 5px; display: flex; justify-content: space-between; gap: 8px; font-size: 19px; }
-.tile.has .t { background: var(--green); } .tile .t small { font-size: 15px; align-self: center; white-space: nowrap; }
+.tile.has .t { background: var(--sign); } .tile .t small { font-size: 15px; align-self: center; white-space: nowrap; }
 .tile.on { outline: 6px solid var(--sun); z-index: 1; }
 
 /* 오른쪽 */
 .lead { display: block; width: 100%; border-radius: 16px; overflow: hidden; cursor: zoom-in; }
 .lead img { width: 100%; aspect-ratio: 2.1; object-fit: cover; }
-.when { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; color: var(--green); font-size: 20px; }
+.when { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; color: var(--sign); font-size: 20px; }
 .when span + span { display: flex; }
 .lead + .when { margin-top: 14px; } .when:first-child { margin-top: 0; }
 .right h2 { font-size: 31px; line-height: 1.28; text-wrap: balance; }
 .right .sum { margin: 6px 0 12px; color: var(--soft); }
 .did > li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 9px 0; border-top: 2px solid var(--line); }
-.did .p { color: var(--green); font: 400 18px/1.5 Jua, sans-serif; text-align: left; align-self: start; } .link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.did .p { color: var(--sign); font: 400 18px/1.5 Jua, sans-serif; text-align: left; align-self: start; } .link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .did li li + li { margin-top: 3px; }
 .thumbs { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
 .thumbs button { font: 400 14px/1.4 "Noto Sans KR", "Malgun Gothic", sans-serif; color: var(--soft); text-align: left; cursor: zoom-in; }
 .thumbs img { width: 100%; aspect-ratio: 1.6; object-fit: cover; border-radius: 10px; margin-bottom: 4px; }
-.link { margin-top: 18px; color: var(--green); font-size: 19px; }
+.link { margin-top: 18px; color: var(--sign); font-size: 19px; }
+.then .link::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 11px; border: solid currentColor; border-width: 0 3px 3px 0; transform: translateY(-4px) rotate(45deg); } .then .link[aria-expanded=true]::after { transform: translateY(0) rotate(225deg); } .then .did { margin-top: 10px; }
 .none { padding: 40px 0; color: var(--soft); }
 
 /* 그때와 지금 */
@@ -107,49 +110,53 @@ main { max-width: 1400px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 44px) 7
 .vs > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .vs .then { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
 .vs i { position: absolute; top: 0; bottom: 0; left: var(--p); width: 5px; margin-left: -2.5px; background: #fff; pointer-events: none; }
-.vs i::after { content: ""; position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; border: 5px solid #fff; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 15l-9 9 9 9M30 15l9 9-9 9'/%3E%3C/svg%3E") center/30px no-repeat; }
+.vs i::after { content: ""; position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; border: 5px solid #fff; background: var(--sign) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 15l-9 9 9 9M30 15l9 9-9 9'/%3E%3C/svg%3E") center/30px no-repeat; }
 .vs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .vs input:focus-visible ~ i::after { outline: 4px solid var(--sun); }
 .vs b { position: absolute; bottom: 12px; padding: 4px 12px 2px; border-radius: 8px; background: #fff; font: 400 16px/1.5 Jua, sans-serif; pointer-events: none; } .vs b:first-of-type { left: 12px; } .vs b:last-of-type { right: 12px; background: var(--sun); }
 
 .spots { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: -4px 0 12px; } .spots button { padding: 3px 0; font-size: 18px; color: var(--soft); border-bottom: 4px solid transparent; } .spots button[aria-pressed=true] { color: var(--ink); border-color: var(--sun); }
 
-/* 패치노트 */
-.patch { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 56px; align-items: start; }
-.vers { position: sticky; top: 20px; display: grid; gap: 8px; }
-.vers button { padding: 13px 20px 11px; border-radius: 14px; background: var(--pale); text-align: left; font-size: 24px; } .vers small { display: block; font-size: 16px; color: var(--soft); }
-.vers button[aria-pressed=true] { background: var(--sun); } .vers button[aria-pressed=true] small { color: var(--ink); }
-#patchRight { max-width: 820px; } #patchRight .ver { font-size: 62px; line-height: 1; color: var(--green); } #patchRight h2 { font-size: 27px; line-height: 1.35; margin: 10px 0 20px; } #patchRight .when { margin-top: 10px; }
-#patchRight .lead img { aspect-ratio: 2.6; object-position: 50% 40%; }
-#patchRight h3 { margin-top: 30px; font-size: 24px; } #patchRight h3 + ul li { padding: 9px 0; border-top: 2px solid var(--line); } #patchRight h3 + ul { margin-top: 6px; }
+/* 패치노트: 왼쪽은 큰 버전과 그 아래 세부 버전, 오른쪽은 고른 것 */
+.patch { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: clamp(32px, 4.5vw, 64px); align-items: start; }
+.vers { position: sticky; top: 20px; display: grid; gap: 14px; }
+.vers .main { width: 100%; padding: 14px 22px 11px; border-radius: 16px; background: var(--pale); text-align: left; font-size: 31px; line-height: 1.2; } .vers .main small { display: block; font-size: 16px; color: var(--soft); } .vers .main[aria-pressed=true] small { color: #fff; }
+.vers .main:not([aria-pressed=true]):hover, .vers .sub button:hover { background: #d5e9f8; }
+.vers .sub { display: grid; gap: 2px; margin: 8px 0 0 22px; padding-left: 10px; border-left: 4px solid var(--line); }
+.vers .sub button { display: grid; grid-template-columns: 54px minmax(0, 1fr); width: 100%; padding: 8px 10px 6px; border-radius: 10px; text-align: left; font-size: 20px; } .vers .sub small { font: 400 15px/1.45 "Noto Sans KR", "Malgun Gothic", sans-serif; color: var(--soft); align-self: center; }
+.vers .sub button[aria-pressed=true] { background: #d5e9f8; color: var(--sign); } .vers .sub button[aria-pressed=true] small { color: var(--ink); }
+#patchRight { max-width: 900px; } #patchRight > .when { margin: 0; } #patchRight > h2 { font-size: clamp(29px, 2.7vw, 38px); line-height: 1.3; margin: 2px 0 22px; text-wrap: balance; }
+#patchRight > .lead img { aspect-ratio: 2.6; object-position: 50% 40%; }
+#patchRight h3 { margin-top: 30px; font-size: 24px; } #patchRight .plain { margin-top: 6px; } #patchRight .plain li { padding: 9px 0; border-top: 2px solid var(--line); }
+.news li { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; align-items: center; } .news li + li { margin-top: 20px; }
+.news .lead { border-radius: 14px; } .news .lead img { aspect-ratio: 1.75; } .news b { display: block; font: 400 24px/1.35 Jua, "Malgun Gothic", sans-serif; } .news .link { margin-top: 6px; font-size: 17px; }
+.fixes { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: 100%; margin-top: 34px; padding: 18px 26px 15px; border-radius: 16px; background: var(--pale); font-size: 23px; text-align: left; } .fixes span { color: var(--sign); font-size: 19px; } .fixes:hover { background: #d5e9f8; } .fixes:hover span { text-decoration: underline; text-underline-offset: 4px; }
 
-/* 버그 */
-.find { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
-.find select, .find input { height: 48px; border: 3px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); padding: 0 14px; font-size: 18px; }
-.find input { flex: 1 1 220px; max-width: 380px; font-family: inherit; font-size: 17px; }
-.find output { margin-left: auto; color: var(--soft); font: 400 19px Jua, sans-serif; }
-.bugs h3 { font-size: 23px; color: var(--green); padding: 26px 0 8px; }
-.bugs li { display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 28px; padding: 12px 0; border-top: 2px solid var(--line); }
-.bugs .p { font: 400 18px/1.5 Jua, sans-serif; } .bugs .fix { color: var(--soft); }
-.bugs li button { grid-column: 2; width: 220px; border-radius: 10px; overflow: hidden; cursor: zoom-in; margin-top: 4px; }
+/* 버그 자세히 보기 */
+.back { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--sign); font-size: 19px; } .back::before { content: ""; width: 10px; height: 10px; border: solid currentColor; border-width: 0 0 4px 4px; transform: translateY(-1px) rotate(45deg); } .back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bugs li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 96px; gap: 2px 18px; padding: 12px 0; border-top: 2px solid var(--line); }
+.bugs .p { grid-row: span 2; color: var(--sign); font: 400 18px/1.5 Jua, "Malgun Gothic", sans-serif; } .bugs .fix { grid-column: 2; color: var(--soft); }
+.bugs li button { grid-area: 1 / 3 / span 2; align-self: start; border-radius: 9px; overflow: hidden; cursor: zoom-in; } .bugs li img { width: 96px; height: 60px; object-fit: cover; }
 
 dialog { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; }
-dialog::backdrop { background: rgb(29 58 45 / .85); }
+dialog::backdrop { background: rgb(20 44 72 / .88); }
 dialog img { max-width: 94vw; max-height: 86vh; border-radius: 16px; cursor: zoom-out; }
 dialog p { color: #fff; text-align: center; margin-top: 10px; }
 
+@media (max-width: 1100px) { .town { grid-template-columns: calc(var(--side) + 330px) minmax(0, 1fr); height: auto; min-height: 572px; } .map { height: auto; aspect-ratio: 3 / 2; align-self: start; container-type: inline-size; } .paper { top: 0; width: 100%; } .side .shot { flex: none; height: 150px; } }
 @media (max-width: 900px) {
+  .town { display: flex; flex-direction: column; min-height: 0; } .map { order: -1; width: 100%; } .side { padding: 20px var(--side); } .side .shot { height: 190px; } .place span { padding: 4px 8px 2px; border-radius: 9px; font-size: 14px; outline-width: 2px; }
   .two { grid-template-columns: minmax(0, 1fr); gap: 26px; } .left { position: static; }
-  .top { flex-wrap: wrap; gap: 0 20px; } .top img { height: 60px; margin: 10px 0 0; } .tabs button { padding: 8px 0; }
+  .top { flex-wrap: wrap; gap: 0 20px; } .top img { height: 60px; margin: 10px 0 0; }
   .cal { gap: 4px; } .cell { height: 60px; padding: 4px 7px; border-radius: 9px; } .cell .n, div.cell .n { font-size: 17px; top: 4px; left: 7px; } .cell .t { display: none; } .cell.on { outline-width: 4px; }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .tile { height: 92px; } .tile .t { font-size: 16px; padding: 5px 9px 3px; }
   .month .name { font-size: 26px; } .right h2 { font-size: 26px; }
-  .tabs { gap: 18px; max-width: 100%; overflow-x: auto; } .tabs button { flex: none; font-size: 19px; }
-  .go { height: 66vh; min-height: 420px; } .stops { display: flex; overflow-x: auto; padding-bottom: 8px; padding-top: 14px; } .stops button { flex: 0 0 112px; } .stops img { height: 64px; } .stops button[aria-pressed=true] { outline-width: 4px; }
-  .fun { padding-top: 46px; } .do { gap: 28px; } .do button, .do button:nth-child(n) { grid-column: 1 / -1; }
+  .tabs { gap: 2px; width: 100%; padding: 8px 0 12px; overflow-x: auto; } .tabs button { flex: none; padding: 9px 13px 6px; font-size: 18px; }
+  .do { grid-template-columns: minmax(0, 1fr); gap: 26px; } .do li { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; } .do img { height: 96px; } .fun { padding: 44px var(--side) 56px; }
   .file { flex-wrap: wrap; padding: 20px; gap: 14px 18px; } .file > img { width: 76px; } .file h2 { font-size: 27px; } .file .get { width: 100%; text-align: center; } .cols { grid-template-columns: minmax(0, 1fr); } .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .patch { grid-template-columns: minmax(0, 1fr); gap: 24px; } .vers { position: static; display: flex; overflow-x: auto; } .vers button { flex: none; }
-  .bugs li { grid-template-columns: minmax(0, 1fr); } .bugs li button { grid-column: 1; }
+  .patch { grid-template-columns: minmax(0, 1fr); gap: 28px; } .vers { position: static; }
+  .news li { grid-template-columns: minmax(0, 1fr); gap: 10px; } .news li + li { margin-top: 28px; } .fixes { padding: 16px 18px 13px; font-size: 20px; } .fixes span { font-size: 17px; white-space: nowrap; }
+  .bugs li { grid-template-columns: minmax(0, 1fr) 84px; } .bugs .p { grid-row: auto; grid-column: 1 / -1; } .bugs .fix { grid-column: 1; } .bugs li button { grid-area: 2 / 2 / span 2; } .bugs li img { width: 84px; height: 54px; }
 }
 </style>
 </head>
@@ -157,21 +164,16 @@ dialog p { color: #fff; text-align: center; margin-top: 10px; }
 <header><div class="top">
   <h1><a href="#home" aria-label="구름시 뭉게동, 홈으로"><img src="img/logo.png" alt=""></a></h1>
   <div class="tabs" role="tablist">
-    <button role="tab" id="tab-home" aria-controls="home">홈</button><button role="tab" id="tab-day" aria-controls="day">개발기</button><button role="tab" id="tab-patch" aria-controls="patch">패치노트</button><button role="tab" id="tab-bug" aria-controls="bug">버그 수정</button><button role="tab" id="tab-down" aria-controls="down">다운로드</button>
+    <button role="tab" id="tab-home" aria-controls="home">홈</button><button role="tab" id="tab-day" aria-controls="day">개발기</button><button role="tab" id="tab-patch" aria-controls="patch">패치노트</button><button role="tab" id="tab-down" aria-controls="down">다운로드</button>
   </div>
 </div></header>
 
 <div id="home" role="tabpanel" aria-labelledby="tab-home">
-  <section class="go">
-    <img id="goPic" alt="">
-    <div class="say"><h2>오늘은<br>어디로 갈까요?</h2><button type="button" class="get" data-go="down">무료로 다운로드</button></div>
-    <p class="spot" aria-live="polite"><b id="goName"></b><span id="goText"></span></p>
-  </section>
-  <div class="stops" id="stops"></div>
+  <section class="town"><div class="side" id="side" aria-live="polite"></div><div class="map"><div class="paper" id="paper"></div></div></section>
   <section class="fun">
-    <h2>오늘은 뭐 하고 놀까요?</h2>
-    <p class="intro">뭉게동에 집을 구하고, 출근해서 돈을 벌고, 쉬는 날엔 차를 몰고 놀러 가요. 혼자 해도 좋고, 친구를 불러 같이 놀아도 좋아요.</p>
-    <div class="do" id="doList"></div>
+    <h2>뭉게동에서 하는 일</h2>
+    <p class="intro">집을 구하고, 출근해서 돈을 벌고, 쉬는 날엔 차를 몰고 놀러 가요. 정해진 순서나 끝은 없어요. 하고 싶은 것부터 하면 돼요.</p>
+    <ul class="do" id="doList"></ul>
   </section>
 </div>
 <main>
@@ -183,9 +185,9 @@ dialog p { color: #fff; text-align: center; margin-top: 10px; }
     <section class="right" id="dayRight" aria-live="polite"></section>
   </div>
   <div class="down" id="down" role="tabpanel" aria-labelledby="tab-down" hidden>
-    <section class="file"><img src="img/van.png" alt=""><div><h2>구름시 뭉게동 <span id="downVer"></span></h2><p id="downInfo"></p></div><a class="get" id="downGo">다운로드</a></section>
+    <section class="file"><img src="img/logo.png" alt=""><div><h2>구름시 뭉게동 <span id="downVer"></span></h2><p id="downInfo"></p></div><a class="get" id="downGo">다운로드</a></section>
     <div class="cols">
-      <section><h3>설치하기</h3><ol><li>받은 <b>설치 파일</b>을 실행하면 저절로 깔리고 게임이 켜져요.</li><li>"Windows의 PC 보호" 창이 뜰 수 있어요. 개인이 만든 게임이라 윈도우가 아직 모르는 파일이라는 뜻이에요. 이 페이지에서 받은 파일이 맞으면 "추가 정보"를 누르고 "실행"을 눌러요.</li><li>새 버전이 나오면 게임 시작 화면에서 알려 줘요. 거기서 바로 받을 수 있어요.</li></ol>
+      <section><h3>설치하기</h3><ol><li>받은 <b>설치 파일</b>을 실행하고 설치할 곳을 골라요. 게임은 설치 창이 내려받아요. 인터넷이 끊겨도 이어서 받아요.</li><li>"Windows의 PC 보호" 창이 뜰 수 있어요. 개인이 만든 게임이라 윈도우가 아직 모르는 파일이라는 뜻이에요. 이 페이지에서 받은 파일이 맞으면 "추가 정보"를 누르고 "실행"을 눌러요.</li><li>새 버전이 나오면 게임 시작 화면에서 알려 줘요. 거기서 바로 받을 수 있어요.</li></ol>
         <p class="small">0.2.1까지 압축을 풀어서 하던 분도 설치 파일을 한 번 받아 주세요. 하던 저장은 그대로 이어져요. 예전 폴더는 지워도 돼요. 설치가 안 되면 <a id="downZip">압축 파일</a>로도 할 수 있어요.</p>
         <h3>친구와 같이 하기</h3><p>한 명이 방을 만들고 여섯 자리 코드를 알려 주면, 최대 여덟 명이 같이 놀 수 있어요. 모두 같은 버전이어야 해요.</p>
         <h3>쓴 것</h3><p class="small">라디오 음악: "Local Forecast - Slower", "Porch Swing Days - slower", "Bossa Antigua", "Cool Vibes", "Cloud Dancer", "Show Your Moves", "Cool Rock", "Ouroboros"<br>Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>)<br>Licensed under Creative Commons: By Attribution 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a>)</p><p class="small">효과음 일부: Pixabay. 글꼴: 주아체, SIL Open Font License.</p></section>
@@ -194,10 +196,6 @@ dialog p { color: #fff; text-align: center; margin-top: 10px; }
   </div>
   <div class="patch" id="patch" role="tabpanel" aria-labelledby="tab-patch" hidden>
     <div class="vers" id="vers"></div><section id="patchRight" aria-live="polite"></section>
-  </div>
-  <div id="bug" role="tabpanel" aria-labelledby="tab-bug" hidden>
-    <div class="find"><select id="bugPlace" aria-label="장소"></select><select id="bugMonth" aria-label="달"></select><input id="bugWord" type="search" placeholder="버그 찾기" aria-label="버그 찾기"><output id="bugCount"></output></div>
-    <div class="bugs" id="bugList"></div>
   </div>
 </main>
 <dialog id="big"><img alt=""><p></p></dialog>
@@ -240,149 +238,157 @@ window.LOG = [
     photos: [['bug_send', '버그 신고 보내기'], ['save_back', '깨진 저장을 되살렸을 때'], ['ride_friend', '친구 차를 얻어 타고 놀이공원으로'], ['camp_friend', '친구와 함께하는 밤 캠핑'], ['talk_yukata', '직원과 이야기하며 유카타 고르기'], ['arrow_taxi', '택시 연습의 노란 화살표'], ['lantern', '온천마을의 새 등불'], ['title_mungge', '새 이름과 새 로고']] },
 ];
 // 패치노트. 새 버전을 맨 위에 더한다. ver 는 게임 버전(유니티 Player 설정의 Version)과 같게 쓴다.
-// 0.1.0 → 0.1.1 은 고친 것 위주, 0.1.0 → 0.2.0 은 새로 생긴 것이 있을 때. 빈 칸(add, better, fix)은 화면에 안 나온다.
+// 끝이 0 인 것(0.2.0)이 큰 버전이고, 0.2.1 같은 것은 그 아래 세부 버전으로 저절로 묶인다.
+// 큰 버전: main 은 0.2 에서 달라진 큰 것 [사진, 제목, 설명, 들어온 세부 버전]. 세부 버전에 큰 변화가 있으면 여기에도 더한다. more 는 그 밖의 것.
+// 세부 버전: add 새로 생긴 것, better 좋아진 것. 고친 버그는 여기에 적지 않는다 (버그 목록에서 저절로 센다).
 window.PATCHES = [
-  { ver: '0.2.3', date: '2026-12-30', title: '이름이 구름시 뭉게동으로 바뀌었어요', photo: 'title_mungge',
+  { ver: '0.2.3', date: '2026-12-30', title: '이름이 구름시 뭉게동으로 바뀌었어요', short: '새 이름과 새 로고', photo: 'title_mungge',
     add: ['새 이름과 새 로고'],
-    better: ['로딩 화면과 시작 화면의 로고가 더 커짐', '홈페이지도 새 이름으로 바꿈'],
-    fix: [] },
-  { ver: '0.2.2', date: '2026-12-30', title: '직원과 이야기하고, 온천마을이 편해졌어요', photo: 'talk_yukata',
+    better: ['로딩 화면과 시작 화면의 로고가 더 커짐', '홈페이지도 새 이름으로 바꿈'] },
+  { ver: '0.2.2', date: '2026-12-30', title: '직원과 이야기하고, 온천마을이 편해졌어요', short: '직원 대화, 온천마을', photo: 'talk_yukata',
     add: ['온천 접수와 매점, 직업 훈련소, 일하는 곳 여섯 군데 직원에게 말을 거는 새 대화 화면', '새 가게 서른 곳을 사진과 함께 내비게이션 목적지로', '지도와 미니맵에 노란 집으로 보이는 내 집', '직업 연습 때 바닥에 흐르는 노란 화살표', '노천탕 씻는 곳에 앉아 씻기', '와이퍼 단축키 R', '설치 파일로 깔고, 새 버전은 게임 안에서 받기'],
-    better: ['온천마을 안에서는 유카타를 입은 채로 돌아다님', '출근은 직원에게 말을 걸어서, 퇴근은 Tab 메뉴에서', '목적지 이름을 비슷하게만 쳐도 나옴', '1인칭에서도 손 씻기, 샤워, 옷 갈아입는 모습이 보임', '프로그래머는 틀린 글자가 빨갛게 나오고 코드가 더 어려워짐', '온천마을의 가게 간판과 등불을 새로 만듦', '타이틀의 떠나기를 시작하기로, 메뉴의 순간이동은 뺌'],
-    fix: ['좁고 막혀 있던 사우나 복도', '샤워 부스 안에서 샤워를 못 하던 것', '신발을 신은 채 발을 담그던 것', '비를 맞던 바깥 수건함', '사람 발 같지 않던 뒤꿈치'] },
-  { ver: '0.2.1', date: '2026-12-30', title: '친구와 놀 때 어긋나던 것을 고쳤어요', photo: 'ride_friend',
-    add: [],
-    better: ['인터넷이 잠깐 끊겨도 친구 차 자리와 돕던 배달이 그대로 이어짐', '버그 신고를 보내면 전송 완료라고 알려 줌', '친구 차의 전조등과 열린 트렁크가 보임', '내 차가 길을 막으면 다른 차가 비켜 감'],
-    fix: ['친구와 놀 때 음식이 사라지거나 둘이 같이 먹던 것', '접은 의자와 식탁이 다시 나타나던 것', '친구가 든 음식이 빈손으로 보이던 것', '친구와 시각, 지도 위치, 채팅 순서가 다르던 것', '의자 하나에 둘이 앉고, 내 방에 친구가 겹쳐 보이던 것', '한글이 두 번 써지거나 안 써지던 것', '길 안내가 고속도로에서 되돌아가라고 하던 것', '달릴 때 그림자가 깜박이던 것', '온천마을의 세면대, 샤워 부스, 사우나 문, 매점 음식 이름', '온천마을의 떠 있던 간판과 등불, 노천탕 물속 잔디'] },
-  { ver: '0.2.0', date: '2026-12-30', title: '버그 신고를 보낼 수 있어요',
-    add: ['F2로 쓴 버그 신고가 만든 사람에게 바로 감', '인터넷이 끊겨 있으면 다음에 켤 때 다시 보냄'],
-    better: ['저장 파일을 날짜별로 백업하고, 깨지면 백업으로 되살림', '저장에 실패하면 게임 안에서 알려 줌'],
-    fix: ['새로 지은 건물과 대온천에서 겹친 면이 깜박이던 것', '허공에 떠 있던 전깃줄'] },
-  { ver: '0.1.0', date: '2026-12-30', title: '버전을 매기기 시작한 첫 판', photo: 'title',
-    add: ['도심, 휴게소, 놀이공원, 온천마을, 캠핑장, 해변, 농촌까지 일곱 곳', '차 다섯 대로 돌아다니기, 친구 차 같이 타기', '숫자 여섯 자리 코드로 친구와 같이 하기, 최대 여덟 명', '집 네 등급과 가구 54가지', '직업 여섯 가지와 알바, 배달', '애완동물 키우기', '낚시, 요리, 농사', '캐릭터 꾸미기와 옷가게 여섯 곳', '버그 신고 키 F2'],
-    better: [], fix: ['밤에 가게 안 사람만 어둡던 것'] },
+    better: ['온천마을 안에서는 유카타를 입은 채로 돌아다님', '출근은 직원에게 말을 걸어서, 퇴근은 Tab 메뉴에서', '목적지 이름을 비슷하게만 쳐도 나옴', '1인칭에서도 손 씻기, 샤워, 옷 갈아입는 모습이 보임', '프로그래머는 틀린 글자가 빨갛게 나오고 코드가 더 어려워짐', '온천마을의 가게 간판과 등불을 새로 만듦', '타이틀의 떠나기를 시작하기로, 메뉴의 순간이동은 뺌'] },
+  { ver: '0.2.1', date: '2026-12-30', title: '친구와 놀 때 어긋나던 것을 고쳤어요', short: '친구와 놀기 다듬기', photo: 'ride_friend',
+    better: ['인터넷이 잠깐 끊겨도 친구 차 자리와 돕던 배달이 그대로 이어짐', '버그 신고를 보내면 전송 완료라고 알려 줌', '친구 차의 전조등과 열린 트렁크가 보임', '내 차가 길을 막으면 다른 차가 비켜 감'] },
+  { ver: '0.2.0', date: '2026-12-30', title: '직원과 이야기하고, 친구와 끊김 없이 놀아요',
+    main: [['talk_yukata', '직원에게 말을 걸어요', '온천 접수와 매점, 직업 훈련소, 일하는 곳에서 직원과 이야기하며 고르고 출근해요.', '0.2.2'],
+      ['now_onsen', '온천마을이 새로워졌어요', '유카타를 입은 채로 마을을 걷고, 노천탕 씻는 곳에 앉아 씻어요. 간판과 등불도 새로 만들었어요.', '0.2.2'],
+      ['arrow_taxi', '길 찾기가 쉬워졌어요', '새 가게 서른 곳을 목적지로 고를 수 있고, 지도에 내 집이 보여요. 직업 연습 때는 바닥의 화살표를 따라가요.', '0.2.2'],
+      ['ride_friend', '친구와 놀 때 덜 끊겨요', '인터넷이 잠깐 끊겨도 친구 차에 탄 자리와 돕던 배달이 그대로 이어져요.', '0.2.1'],
+      ['bug_send', '버그 신고를 바로 보내요', 'F2로 쓰면 만든 사람에게 가요. 인터넷이 끊겨 있으면 다음에 켤 때 다시 보내요.'],
+      ['title_mungge', '새 이름, 구름시 뭉게동', '게임 이름과 로고가 바뀌었어요. 하던 저장은 그대로 이어져요.', '0.2.3']],
+    more: ['설치 파일로 깔고, 새 버전은 게임 안에서 받기 (0.2.2부터)', '저장 파일을 날짜별로 백업하고, 깨지면 백업으로 되살림', '저장에 실패하면 게임 안에서 알려 줌'] },
+  { ver: '0.1.0', date: '2026-12-30', title: '버전을 매기기 시작한 첫 판',
+    main: [['now_city', '돌아다닐 곳 일곱 군데', '도심, 휴게소, 놀이공원, 온천마을, 캠핑장, 해변, 농촌이 길로 이어져 있어요.'],
+      ['cars', '차 다섯 대', '스쿠터부터 캠핑카까지 직접 몰아요. 친구 차도 같이 탈 수 있어요.'],
+      ['room', '친구와 같이 하기', '숫자 여섯 자리 코드로 최대 여덟 명이 모여요.'],
+      ['home', '집 네 등급, 가구 54가지', '고시원에서 2층 주택까지 옮겨 가며 꾸며요.'],
+      ['pet_adopt', '애완동물', '보호소에서 새끼를 데려와 키워요.'],
+      ['hair', '캐릭터 꾸미기', '머리와 눈, 옷과 소품을 고르고 색도 바꿔요. 옷가게는 여섯 곳이에요.']],
+    more: ['직업 여섯 가지와 알바, 배달', '낚시, 요리, 농사', '버그 신고 키 F2'] },
 ];
 </script>
 <script>
 // 버그 수정 목록. 손으로 고치지 말고 tools/devlog/fixed.mjs 로 더한다. 한 줄이 버그 하나.
+// ver 는 고친 것이 나간 버전이다. 아직 안 나간 것은 비어 있고, 새 버전을 낼 때 fixed.mjs --release 로 채운다. 패치노트의 "버그 N건 수정" 이 이걸 센다.
 window.BUGS = [
-{"date":"2026-12-30","place":"타이틀","bug":"게임을 시작하는 단추가 떠나기라서 헷갈림","fix":"시작하기로 바꿨다","id":"2026-12-30_020134_타이틀","photo":"bugs/2026-12-30_020134_타이틀.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"와이퍼 단축키가 없음","fix":"운전할 때 R을 누르면 켜지고 꺼진다","id":"2026-12-30_020525_도심","photo":"bugs/2026-12-30_020525_도심.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"메뉴에 순간이동이 있음","fix":"메뉴에서 뺐다. 만들 때만 보인다","id":"2026-12-30_021034_도심","photo":"bugs/2026-12-30_021034_도심.jpg"},
-{"date":"2026-12-30","place":"꾸미기","bug":"발뒤꿈치가 사람 발처럼 안 생김","fix":"샌들과 슬리퍼를 신었을 때 보이는 뒤꿈치를 둥글게 다듬었다","id":"2026-12-30_020028_꾸미기","photo":"bugs/2026-12-30_020028_꾸미기.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"지도에서 내 집이 어디인지 모르겠음","fix":"지도와 미니맵에 노란 집으로 나오고, 목적지 맨 위에도 있다","id":"2026-12-30_020905_도심","photo":"bugs/2026-12-30_020905_도심.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"새 가게들이 내비게이션에 없고, 이름을 똑같이 쳐야만 나옴. 가끔 고속도로에서 돌아가라고 함","fix":"가게마다 사진과 위치를 넣고 비슷하게만 쳐도 나온다. 고속도로 곳곳에서 길을 뽑아 되돌아가라는 안내가 없는 것도 확인했다","id":"2026-12-30_021007_도심"},
-{"date":"2026-12-30","place":"온천마을","bug":"가게 앞 간판이 떠 있고 모양이 안 예쁨","fix":"나무 간판을 새로 만들고 가게마다 다른 음식 그림을 붙였다","id":"2026-12-30_021153_온천마을","photo":"bugs/2026-12-30_021153_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"등불이 땅에서 떠 있고 모양이 안 예쁨","fix":"돌받침이 있는 등불로 새로 만들어 땅에 맞춰 세웠다","id":"2026-12-30_021211_온천마을","photo":"bugs/2026-12-30_021211_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"온천 접수와 말 걸기가 따로 되어 있음","fix":"직원에게 말을 걸면 새 대화 화면이 뜨고 거기서 유카타를 고른다","id":"2026-12-30_021321_온천마을","photo":"bugs/2026-12-30_021321_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"온천 건물을 나가면 유카타를 못 입음","fix":"온천마을 안에서는 유카타를 입은 채로 돌아다닌다","id":"2026-12-30_021426_온천마을","photo":"bugs/2026-12-30_021426_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"1인칭에서는 옷이 바뀌는 모습이 안 보임","fix":"갈아입을 때 잠깐 내 모습을 앞에서 보여 주고 1인칭으로 돌아간다","id":"2026-12-30_021455_온천마을","photo":"bugs/2026-12-30_021455_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"1인칭에서 손 씻는 모습이 안 보이고, 세면대도 가운데만 됨","fix":"두 손과 물줄기가 보이고, 어느 칸에서나 씻는다. 의자에도 앉는다","id":"2026-12-30_021541_온천마을","photo":"bugs/2026-12-30_021541_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"샤워 부스에 들어가면 샤워하기가 사라지고, 물도 안 나옴","fix":"부스 안에서 샤워할 수 있고 물줄기가 나오며 몸을 씻는다","id":"2026-12-30_021644_온천마을","photo":"bugs/2026-12-30_021644_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"사우나 가는 복도가 좁고, 문은 막혔는데 창문으로 들어가짐","fix":"복도를 넓히고 문으로만 드나들게 했다","id":"2026-12-30_021718_온천마을","photo":"bugs/2026-12-30_021718_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"노천탕의 씻는 곳을 쓸 수 없음","fix":"앉아서 씻을 수 있다","id":"2026-12-30_021843_온천마을","photo":"bugs/2026-12-30_021843_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"수건함이 비 맞는 바깥에 있음","fix":"지붕 아래로 옮겼다","id":"2026-12-30_021917_온천마을","photo":"bugs/2026-12-30_021917_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"온천 매점의 음식 사진과 이름이 안 맞음","fix":"직원에게 말을 걸면 음식이 그림과 함께 나오고 거기서 골라 산다","id":"2026-12-30_022120_온천마을","photo":"bugs/2026-12-30_022120_온천마을.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"신발을 신은 채로 발을 담금","fix":"족욕할 때는 맨발이 된다","id":"2026-12-30_022155_온천마을","photo":"bugs/2026-12-30_022155_온천마을.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"출근이 건물 입구에서만 되고 퇴근하는 법이 헷갈림","fix":"일하는 곳마다 직원이 있어 말을 걸면 출근하고, 퇴근은 Tab 메뉴에서 한다","id":"2026-12-30_022328_도심","photo":"bugs/2026-12-30_022328_도심.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"프로그래머 일에서 오타를 치면 글자가 아예 안 쳐지고, 돈 벌기가 너무 쉬움","fix":"틀린 글자는 빨갛게 쳐지고 지워야 넘어간다. 코드도 더 길고 어려워졌다","id":"2026-12-30_022412_도심","photo":"bugs/2026-12-30_022412_도심.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"직업 훈련소에 안내하는 사람이 없음","fix":"안내대에 직원이 서 있고, 말을 걸면 직업 배우기와 출근하는 법을 알려 준다","id":"2026-12-30_022512_도심","photo":"bugs/2026-12-30_022512_도심.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"직업 연습 때 어디로 가야 하는지 글로만 나옴","fix":"가야 할 곳까지 바닥에 노란 화살표가 흘러간다. 택시를 몰 때는 찻길 위에 나온다","id":"2026-12-30_022554_도심","photo":"bugs/2026-12-30_022554_도심.jpg"},
-{"date":"2026-12-30","place":"같이 하기","bug":"물건을 아주 많이 놓으면 내 눈에만 보이고 친구에게는 안 보임","fix":"더 놓을 수 없을 때 미리 알려 준다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"빠르게 주고받은 채팅의 순서가 뒤바뀜","fix":"보낸 순서대로 나오게 했다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"친구 차의 불빛과 트렁크 열린 모습이 안 보임","fix":"전조등과 트렁크가 친구에게도 보이게 했다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"의자 하나에 둘이 겹쳐 앉음","fix":"친구가 앉은 자리에는 못 앉는다. 한꺼번에 앉으면 한 사람이 일어난다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"같은 건물에 사는 친구가 내 방 안에 겹쳐 보임","fix":"방 안에서는 안 보이고 복도에서만 만난다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"내가 집에 있는 동안 친구가 놓은 물건이 하늘에 뜸","fix":"놓은 사람이 서 있던 높이에 놓이게 했다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"지도의 친구 점이 친구가 아니라 세워 둔 차에 있음","fix":"늘 친구가 서 있는 자리를 보여 준다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"배달을 돕다가 잠깐 끊기면 더는 도울 수 없음","fix":"돌아오면 이어서 돕는다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"친구 차에 타고 있다가 둘 중 한 명이 잠깐 끊기면 차에서 내려짐","fix":"그대로 앉아 기다리고, 내려졌으면 돌아왔을 때 다시 앉힌다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"인터넷이 끊긴 사이에 끈 랜턴, 먹은 음식, 넣은 장작이 다시 들어가면 없던 일이 됨","fix":"돌아가면 못 전한 일을 이어서 전한다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"친구와 내 게임 속 시각이 서로 다름","fix":"몇 초마다 시각을 다시 맞춘다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"친구가 회, 조개구이, 아이스크림, 케이크를 들어도 빈손으로 보임","fix":"새로 생긴 음식도 모두 보이게 했다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"같은 자리에서 둘이 요리를 시작하면 한 사람 재료가 그냥 사라짐","fix":"늦게 시작한 사람에게 재료를 돌려준다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"음식 하나를 둘이 같이 먹고, 요리 마지막 한 그릇을 둘이 가져감","fix":"먼저 집은 한 사람만 먹는다. 늦은 사람에게는 알려 준다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"석쇠에 둘이 한꺼번에 올리면 음식 하나가 사라짐","fix":"늦은 쪽 음식을 옆 칸으로 옮긴다. 꽉 찼으면 가방으로 돌려준다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"방을 나간 친구의 장식을 치우면 내 가방에 들어옴","fix":"치우기만 하고 물건은 그 친구 것으로 남긴다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"친구가 의자를 놓으면 내 트렁크의 의자가 줄어듦","fix":"내가 꺼낸 것만 세게 했다"},
-{"date":"2026-12-30","place":"같이 하기","bug":"내가 접은 의자나 식탁이 조금 뒤 저절로 다시 나타남 (인터넷이 느릴 때)","fix":"한 일이 순서대로 하나씩 전해지게 했다"},
-{"date":"2026-12-30","place":"도심","bug":"내 차가 길을 막으면 모든 차가 멈춰 있음","fix":"잠깐 기다렸다가 천천히 비켜 가요.","id":"2026-12-30_022227_도심","photo":"bugs/2026-12-30_022227_도심.jpg"},
-{"date":"2026-12-30","place":"온천마을","bug":"노천탕 물속에 잔디가 보이고, 걸을 때 물소리가 안 남","fix":"잔디를 없애고 물소리를 넣었어요.","id":"2026-12-30_021805_온천마을","photo":"bugs/2026-12-30_021805_온천마을.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"도착한 뒤 조금만 벗어나도 길 안내가 다시 나옴","fix":"도착하면 끝나고, 다시 고를 때까지 조용해요.","id":"2026-12-30_020830_도심"},
-{"date":"2026-12-30","place":"도심","bug":"차를 타고 달리면 그림자가 깜박임","fix":"그림자를 더 촘촘하게 그려요.","id":"2026-12-30_020719_도심","photo":"bugs/2026-12-30_020719_도심.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"버그 신고 창에서 한글이 잘 안 써지고, 글을 쓰는 동안 차가 움직임","fix":"한글이 바로 써지고, 글을 쓰는 동안 다른 키는 안 먹어요.","id":"2026-12-30_020609_도심"},
-{"date":"2026-12-30","place":"도심","bug":"목적지를 찾을 때 한글이 두 글자씩 써짐","fix":"친 글자만 한 번 써져요.","id":"2026-12-30_020453_도심","photo":"bugs/2026-12-30_020453_도심.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"목적지 창이 휠과 옆 막대로 안 내려감","fix":"휠과 막대로 끝까지 내려가요.","id":"2026-12-30_020424_도심","photo":"bugs/2026-12-30_020424_도심.jpg"},
-{"date":"2026-12-30","place":"도심","bug":"버그 신고를 보내도 갔는지 알 수 없음","fix":"버튼을 '전송'으로 바꾸고 '전송 완료'를 띄워요.","id":"2026-12-30_020340_도심"},
-{"date":"2026-12-30","place":"도심","bug":"길 안내가 고속도로에서 되돌아가라고 함","fix":"지금 달리는 길과 방향을 보고 안내해요."},
-{"date":"2026-12-30","place":"온천마을","bug":"가게 간판이 떠 있음","fix":"가게 앞 땅에 똑바로 세웠어요."},
-{"date":"2026-12-30","place":"온천마을","bug":"가게 앞 등불이 떠 있음","fix":"땅에 내려놓았어요."},
-{"date":"2026-12-30","place":"온천마을","bug":"세면대가 여러 칸인데 가운데서만 손을 씻고, 의자에 못 앉음","fix":"모든 칸에서 씻고 의자에도 앉아요."},
-{"date":"2026-12-30","place":"온천마을","bug":"샤워 부스 안에 들어가면 샤워하기가 사라짐","fix":"부스 안과 밖 어디서나 떠요."},
-{"date":"2026-12-30","place":"온천마을","bug":"사우나 문은 막혀 있고 유리창 쪽으로 들어가짐","fix":"문으로 드나들고 유리창은 막혔어요."},
-{"date":"2026-12-30","place":"온천마을","bug":"대온천 매점 음식의 사진과 이름이 안 맞음","fix":"진열된 음식 앞에서 그 이름이 뜨고, 말차콘·케이크·당고를 팔아요."},
-{"date":"2026-12-30","place":"도심","bug":"새로 지은 건물 14채와 문이 깜박임","fix":"겹친 면을 조금씩 띄웠어요."},
-{"date":"2026-12-30","place":"온천마을","bug":"대온천 안팎의 벽과 가구가 깜박임","fix":"겹친 면을 조금씩 띄웠어요."},
-{"date":"2026-12-30","place":"도심","bug":"가게 앞 전깃줄 두 가닥이 허공에 떠 있음","fix":"벽에 붙였어요."},
-{"date":"2026-12-30","place":"도심","bug":"훈련소 뒤 복도 벽에 회색 문짝이 나와 있음","fix":"벽 속으로 넣었어요."},
-{"date":"2026-12-30","place":"도심","bug":"땅과 겹친 건물 다섯 채가 깜박임","fix":"건물을 조금 올렸어요."},
-{"date":"2026-12-30","place":"도심","bug":"밤에 가게에 들어가면 방은 밝은데 사람만 어두움","fix":"가게 안에서는 사람과 동물, 손에 든 물건도 방의 불빛을 받게 했어요."},
-{"date":"2026-12-29","place":"전체","bug":"겹치거나 깜박이고, 모양이 잘못된 곳들","fix":"모든 구역을 돌며 약 140가지를 고쳤어요."},
-{"date":"2026-12-29","place":"캠핑장","bug":"캠핑장 마트에서 물건을 못 삼","fix":"다시 살 수 있어요."},
-{"date":"2026-12-29","place":"전체","bug":"라디오를 켜면 화면이 0.5초 멈춤","fix":"0.01초로 줄여서 멈춤이 느껴지지 않아요."},
-{"date":"2026-12-29","place":"온천마을","bug":"온천 2층에서 이불과 어긋나게 누움","fix":"이불에 맞춰 누워요."},
-{"date":"2026-12-28","place":"도심","bug":"1인칭에서 가게 벽과 바닥이 자글거림","fix":"자글거리게 만들던 구석 그늘 효과를 뺐어요."},
-{"date":"2026-12-27","place":"해변","bug":"회전교차로에서 해변 쪽 길이 유턴처럼 꺾이고 투명 벽이 있음","fix":"길을 완만하게 다시 잇고 투명 벽을 없앴어요."},
-{"date":"2026-12-27","place":"전체","bug":"뛰면서 E를 누르면 자주 안 눌림","fix":"누르는 순간 실행되고, 조금 이르거나 지나쳐도 인정돼요."},
-{"date":"2026-12-27","place":"전체","bug":"걷거나 뛸 때 옷이 뚫림","fix":"밑단과 허리, 치마가 몸을 따라 움직여요."},
-{"date":"2026-12-27","place":"놀이공원","bug":"내린 루지 카트가 기다리는 카트와 겹침","fix":"카트가 간격을 두고 줄을 서요."},
-{"date":"2026-12-27","place":"놀이공원","bug":"잠수함 손님 줄이 멈춤","fix":"일행이 통로 건너 옆자리에도 나눠 앉아요."},
-{"date":"2026-12-27","place":"도심","bug":"놀이기구 전구가 도심 하늘에 떠 있음","fix":"전구를 기구에 다시 붙였어요."},
-{"date":"2026-12-27","place":"놀이공원","bug":"잠수함 문틈으로 밖이 보임","fix":"안쪽 문틀과 창유리를 만들어 넣었어요."},
-{"date":"2026-12-27","place":"놀이공원","bug":"숲속 열차의 레일 받침과 바닥이 깜박임","fix":"같은 자리에 겹쳐 있던 면을 뗐어요."},
-{"date":"2026-12-27","place":"놀이공원","bug":"숲속 마을역 안내 표지판에 구멍","fix":"화살 팻말 끝을 메웠어요."},
-{"date":"2026-12-27","place":"놀이공원","bug":"중앙 다리 쪽에 울타리가 없음","fix":"다리 사이 섬 양옆에 난간을 세웠어요."},
-{"date":"2026-12-27","place":"놀이공원","bug":"자이로드롭 안전바가 몸과 안 맞음","fix":"가슴과 배 앞으로 내려오게 새로 만들었어요."},
-{"date":"2026-12-27","place":"놀이공원","bug":"사진사 옆이 투명 벽에 막힘","fix":"옛 매점이 남긴 투명 벽 일곱 곳을 없앴어요."},
-{"date":"2026-12-27","place":"놀이공원","bug":"회전목마 손님이 출구에서 줄을 서고 서로 겹침","fix":"정문 쪽으로 줄을 서고, 탈 때도 순서를 지켜요."},
-{"date":"2026-12-27","place":"놀이공원","bug":"열차 역 승강장이 울타리로 막혀 있음","fix":"열차가 서 있는 동안 안전문이 내려가요."},
-{"date":"2026-12-26","place":"온천마을","bug":"계단 옆 돌벽이 깜박임","fix":"겹쳐 있던 벽을 길이에 맞게 다시 놓았어요."},
-{"date":"2026-12-26","place":"온천마을","bug":"다리와 하얀 벽이 겹침","fix":"다리 밑을 지나는 돌담을 낮췄어요."},
-{"date":"2026-12-26","place":"온천마을","bug":"물길의 하얀 돌담이 끊어짐","fix":"굽은 곳까지 끊김 없이 이었어요."},
-{"date":"2026-12-26","place":"온천마을","bug":"입구 자판기가 길을 막음","fix":"탈의실 앞 자판기를 치웠어요."},
-{"date":"2026-12-26","place":"온천마을","bug":"계단 옆에 구멍이 있음","fix":"큰길 두 곳과 신사 계단의 틈을 메웠어요."},
-{"date":"2026-12-26","place":"온천마을","bug":"엉뚱한 곳에서 운세가 뽑힘","fix":"신사 앞에 뽑기 통을 다시 세웠어요."},
-{"date":"2026-12-26","place":"온천마을","bug":"찻집 바 자리에 앉을 수 없음","fix":"음식에 가려도 자리가 잡혀요."},
-{"date":"2026-12-26","place":"캠핑장","bug":"캠프 마트에서 장작과 아이스크림이 안 담김","fix":"다시 담을 수 있어요."},
-{"date":"2026-12-26","place":"휴게소","bug":"커피를 받으면 1인칭에서 손과 컵이 따로 보임","fix":"손이 컵과 식판을 쥐어요."},
-{"date":"2026-12-26","place":"차","bug":"계기판에 연료가 없고 내비가 가려짐","fix":"연료와 배터리를 보여 주고 내비 자리를 옮겼어요."},
-{"date":"2026-12-26","place":"차","bug":"1인칭에서 창문 테두리가 깜박임","fix":"차마다 겹쳐 있던 면을 없앴어요."},
-{"date":"2026-12-26","place":"도심","bug":"도심 차들이 차선을 안 지킴","fix":"차선 가운데를 따라 달려요."},
-{"date":"2026-12-25","place":"휴게소","bug":"정문 문턱에서 걸음이 막힘","fix":"걸리지 않고 들어가요."},
-{"date":"2026-12-25","place":"놀이공원","bug":"벤치에 앉으면 엉덩이가 뜸","fix":"벤치 높이에 맞춰 앉아요."},
-{"date":"2026-12-23","place":"캠핑장","bug":"보트가 물에 잠기고 탄 사람이 파묻힘","fix":"앉는 자리를 올리고 배 바닥 색을 바로잡았어요."}
+{"date":"2026-12-30","ver":"0.2.2","place":"타이틀","bug":"게임을 시작하는 단추가 떠나기라서 헷갈림","fix":"시작하기로 바꿨다","id":"2026-12-30_020134_타이틀","photo":"bugs/2026-12-30_020134_타이틀.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"도심","bug":"와이퍼 단축키가 없음","fix":"운전할 때 R을 누르면 켜지고 꺼진다","id":"2026-12-30_020525_도심","photo":"bugs/2026-12-30_020525_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"도심","bug":"메뉴에 순간이동이 있음","fix":"메뉴에서 뺐다. 만들 때만 보인다","id":"2026-12-30_021034_도심","photo":"bugs/2026-12-30_021034_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"꾸미기","bug":"발뒤꿈치가 사람 발처럼 안 생김","fix":"샌들과 슬리퍼를 신었을 때 보이는 뒤꿈치를 둥글게 다듬었다","id":"2026-12-30_020028_꾸미기","photo":"bugs/2026-12-30_020028_꾸미기.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"도심","bug":"지도에서 내 집이 어디인지 모르겠음","fix":"지도와 미니맵에 노란 집으로 나오고, 목적지 맨 위에도 있다","id":"2026-12-30_020905_도심","photo":"bugs/2026-12-30_020905_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"도심","bug":"새 가게들이 내비게이션에 없고, 이름을 똑같이 쳐야만 나옴. 가끔 고속도로에서 돌아가라고 함","fix":"가게마다 사진과 위치를 넣고 비슷하게만 쳐도 나온다. 고속도로 곳곳에서 길을 뽑아 되돌아가라는 안내가 없는 것도 확인했다","id":"2026-12-30_021007_도심"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"가게 앞 간판이 떠 있고 모양이 안 예쁨","fix":"나무 간판을 새로 만들고 가게마다 다른 음식 그림을 붙였다","id":"2026-12-30_021153_온천마을","photo":"bugs/2026-12-30_021153_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"등불이 땅에서 떠 있고 모양이 안 예쁨","fix":"돌받침이 있는 등불로 새로 만들어 땅에 맞춰 세웠다","id":"2026-12-30_021211_온천마을","photo":"bugs/2026-12-30_021211_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"온천 접수와 말 걸기가 따로 되어 있음","fix":"직원에게 말을 걸면 새 대화 화면이 뜨고 거기서 유카타를 고른다","id":"2026-12-30_021321_온천마을","photo":"bugs/2026-12-30_021321_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"온천 건물을 나가면 유카타를 못 입음","fix":"온천마을 안에서는 유카타를 입은 채로 돌아다닌다","id":"2026-12-30_021426_온천마을","photo":"bugs/2026-12-30_021426_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"1인칭에서는 옷이 바뀌는 모습이 안 보임","fix":"갈아입을 때 잠깐 내 모습을 앞에서 보여 주고 1인칭으로 돌아간다","id":"2026-12-30_021455_온천마을","photo":"bugs/2026-12-30_021455_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"1인칭에서 손 씻는 모습이 안 보이고, 세면대도 가운데만 됨","fix":"두 손과 물줄기가 보이고, 어느 칸에서나 씻는다. 의자에도 앉는다","id":"2026-12-30_021541_온천마을","photo":"bugs/2026-12-30_021541_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"샤워 부스에 들어가면 샤워하기가 사라지고, 물도 안 나옴","fix":"부스 안에서 샤워할 수 있고 물줄기가 나오며 몸을 씻는다","id":"2026-12-30_021644_온천마을","photo":"bugs/2026-12-30_021644_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"사우나 가는 복도가 좁고, 문은 막혔는데 창문으로 들어가짐","fix":"복도를 넓히고 문으로만 드나들게 했다","id":"2026-12-30_021718_온천마을","photo":"bugs/2026-12-30_021718_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"노천탕의 씻는 곳을 쓸 수 없음","fix":"앉아서 씻을 수 있다","id":"2026-12-30_021843_온천마을","photo":"bugs/2026-12-30_021843_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"수건함이 비 맞는 바깥에 있음","fix":"지붕 아래로 옮겼다","id":"2026-12-30_021917_온천마을","photo":"bugs/2026-12-30_021917_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"온천 매점의 음식 사진과 이름이 안 맞음","fix":"직원에게 말을 걸면 음식이 그림과 함께 나오고 거기서 골라 산다","id":"2026-12-30_022120_온천마을","photo":"bugs/2026-12-30_022120_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"온천마을","bug":"신발을 신은 채로 발을 담금","fix":"족욕할 때는 맨발이 된다","id":"2026-12-30_022155_온천마을","photo":"bugs/2026-12-30_022155_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"도심","bug":"출근이 건물 입구에서만 되고 퇴근하는 법이 헷갈림","fix":"일하는 곳마다 직원이 있어 말을 걸면 출근하고, 퇴근은 Tab 메뉴에서 한다","id":"2026-12-30_022328_도심","photo":"bugs/2026-12-30_022328_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"도심","bug":"프로그래머 일에서 오타를 치면 글자가 아예 안 쳐지고, 돈 벌기가 너무 쉬움","fix":"틀린 글자는 빨갛게 쳐지고 지워야 넘어간다. 코드도 더 길고 어려워졌다","id":"2026-12-30_022412_도심","photo":"bugs/2026-12-30_022412_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"도심","bug":"직업 훈련소에 안내하는 사람이 없음","fix":"안내대에 직원이 서 있고, 말을 걸면 직업 배우기와 출근하는 법을 알려 준다","id":"2026-12-30_022512_도심","photo":"bugs/2026-12-30_022512_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.2","place":"도심","bug":"직업 연습 때 어디로 가야 하는지 글로만 나옴","fix":"가야 할 곳까지 바닥에 노란 화살표가 흘러간다. 택시를 몰 때는 찻길 위에 나온다","id":"2026-12-30_022554_도심","photo":"bugs/2026-12-30_022554_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"물건을 아주 많이 놓으면 내 눈에만 보이고 친구에게는 안 보임","fix":"더 놓을 수 없을 때 미리 알려 준다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"빠르게 주고받은 채팅의 순서가 뒤바뀜","fix":"보낸 순서대로 나오게 했다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"친구 차의 불빛과 트렁크 열린 모습이 안 보임","fix":"전조등과 트렁크가 친구에게도 보이게 했다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"의자 하나에 둘이 겹쳐 앉음","fix":"친구가 앉은 자리에는 못 앉는다. 한꺼번에 앉으면 한 사람이 일어난다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"같은 건물에 사는 친구가 내 방 안에 겹쳐 보임","fix":"방 안에서는 안 보이고 복도에서만 만난다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"내가 집에 있는 동안 친구가 놓은 물건이 하늘에 뜸","fix":"놓은 사람이 서 있던 높이에 놓이게 했다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"지도의 친구 점이 친구가 아니라 세워 둔 차에 있음","fix":"늘 친구가 서 있는 자리를 보여 준다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"배달을 돕다가 잠깐 끊기면 더는 도울 수 없음","fix":"돌아오면 이어서 돕는다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"친구 차에 타고 있다가 둘 중 한 명이 잠깐 끊기면 차에서 내려짐","fix":"그대로 앉아 기다리고, 내려졌으면 돌아왔을 때 다시 앉힌다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"인터넷이 끊긴 사이에 끈 랜턴, 먹은 음식, 넣은 장작이 다시 들어가면 없던 일이 됨","fix":"돌아가면 못 전한 일을 이어서 전한다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"친구와 내 게임 속 시각이 서로 다름","fix":"몇 초마다 시각을 다시 맞춘다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"친구가 회, 조개구이, 아이스크림, 케이크를 들어도 빈손으로 보임","fix":"새로 생긴 음식도 모두 보이게 했다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"같은 자리에서 둘이 요리를 시작하면 한 사람 재료가 그냥 사라짐","fix":"늦게 시작한 사람에게 재료를 돌려준다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"음식 하나를 둘이 같이 먹고, 요리 마지막 한 그릇을 둘이 가져감","fix":"먼저 집은 한 사람만 먹는다. 늦은 사람에게는 알려 준다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"석쇠에 둘이 한꺼번에 올리면 음식 하나가 사라짐","fix":"늦은 쪽 음식을 옆 칸으로 옮긴다. 꽉 찼으면 가방으로 돌려준다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"방을 나간 친구의 장식을 치우면 내 가방에 들어옴","fix":"치우기만 하고 물건은 그 친구 것으로 남긴다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"친구가 의자를 놓으면 내 트렁크의 의자가 줄어듦","fix":"내가 꺼낸 것만 세게 했다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"같이 하기","bug":"내가 접은 의자나 식탁이 조금 뒤 저절로 다시 나타남 (인터넷이 느릴 때)","fix":"한 일이 순서대로 하나씩 전해지게 했다"},
+{"date":"2026-12-30","ver":"0.2.1","place":"도심","bug":"내 차가 길을 막으면 모든 차가 멈춰 있음","fix":"잠깐 기다렸다가 천천히 비켜 가요.","id":"2026-12-30_022227_도심","photo":"bugs/2026-12-30_022227_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.1","place":"온천마을","bug":"노천탕 물속에 잔디가 보이고, 걸을 때 물소리가 안 남","fix":"잔디를 없애고 물소리를 넣었어요.","id":"2026-12-30_021805_온천마을","photo":"bugs/2026-12-30_021805_온천마을.jpg"},
+{"date":"2026-12-30","ver":"0.2.1","place":"도심","bug":"도착한 뒤 조금만 벗어나도 길 안내가 다시 나옴","fix":"도착하면 끝나고, 다시 고를 때까지 조용해요.","id":"2026-12-30_020830_도심"},
+{"date":"2026-12-30","ver":"0.2.1","place":"도심","bug":"차를 타고 달리면 그림자가 깜박임","fix":"그림자를 더 촘촘하게 그려요.","id":"2026-12-30_020719_도심","photo":"bugs/2026-12-30_020719_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.1","place":"도심","bug":"버그 신고 창에서 한글이 잘 안 써지고, 글을 쓰는 동안 차가 움직임","fix":"한글이 바로 써지고, 글을 쓰는 동안 다른 키는 안 먹어요.","id":"2026-12-30_020609_도심"},
+{"date":"2026-12-30","ver":"0.2.1","place":"도심","bug":"목적지를 찾을 때 한글이 두 글자씩 써짐","fix":"친 글자만 한 번 써져요.","id":"2026-12-30_020453_도심","photo":"bugs/2026-12-30_020453_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.1","place":"도심","bug":"목적지 창이 휠과 옆 막대로 안 내려감","fix":"휠과 막대로 끝까지 내려가요.","id":"2026-12-30_020424_도심","photo":"bugs/2026-12-30_020424_도심.jpg"},
+{"date":"2026-12-30","ver":"0.2.1","place":"도심","bug":"버그 신고를 보내도 갔는지 알 수 없음","fix":"버튼을 '전송'으로 바꾸고 '전송 완료'를 띄워요.","id":"2026-12-30_020340_도심"},
+{"date":"2026-12-30","ver":"0.2.1","place":"도심","bug":"길 안내가 고속도로에서 되돌아가라고 함","fix":"지금 달리는 길과 방향을 보고 안내해요."},
+{"date":"2026-12-30","ver":"0.2.1","place":"온천마을","bug":"가게 간판이 떠 있음","fix":"가게 앞 땅에 똑바로 세웠어요."},
+{"date":"2026-12-30","ver":"0.2.1","place":"온천마을","bug":"가게 앞 등불이 떠 있음","fix":"땅에 내려놓았어요."},
+{"date":"2026-12-30","ver":"0.2.1","place":"온천마을","bug":"세면대가 여러 칸인데 가운데서만 손을 씻고, 의자에 못 앉음","fix":"모든 칸에서 씻고 의자에도 앉아요."},
+{"date":"2026-12-30","ver":"0.2.1","place":"온천마을","bug":"샤워 부스 안에 들어가면 샤워하기가 사라짐","fix":"부스 안과 밖 어디서나 떠요."},
+{"date":"2026-12-30","ver":"0.2.1","place":"온천마을","bug":"사우나 문은 막혀 있고 유리창 쪽으로 들어가짐","fix":"문으로 드나들고 유리창은 막혔어요."},
+{"date":"2026-12-30","ver":"0.2.1","place":"온천마을","bug":"대온천 매점 음식의 사진과 이름이 안 맞음","fix":"진열된 음식 앞에서 그 이름이 뜨고, 말차콘·케이크·당고를 팔아요."},
+{"date":"2026-12-30","ver":"0.2.0","place":"도심","bug":"새로 지은 건물 14채와 문이 깜박임","fix":"겹친 면을 조금씩 띄웠어요."},
+{"date":"2026-12-30","ver":"0.2.0","place":"온천마을","bug":"대온천 안팎의 벽과 가구가 깜박임","fix":"겹친 면을 조금씩 띄웠어요."},
+{"date":"2026-12-30","ver":"0.2.0","place":"도심","bug":"가게 앞 전깃줄 두 가닥이 허공에 떠 있음","fix":"벽에 붙였어요."},
+{"date":"2026-12-30","ver":"0.2.0","place":"도심","bug":"훈련소 뒤 복도 벽에 회색 문짝이 나와 있음","fix":"벽 속으로 넣었어요."},
+{"date":"2026-12-30","ver":"0.2.0","place":"도심","bug":"땅과 겹친 건물 다섯 채가 깜박임","fix":"건물을 조금 올렸어요."},
+{"date":"2026-12-30","ver":"0.1.0","place":"도심","bug":"밤에 가게에 들어가면 방은 밝은데 사람만 어두움","fix":"가게 안에서는 사람과 동물, 손에 든 물건도 방의 불빛을 받게 했어요."},
+{"date":"2026-12-29","ver":"0.1.0","place":"전체","bug":"겹치거나 깜박이고, 모양이 잘못된 곳들","fix":"모든 구역을 돌며 약 140가지를 고쳤어요."},
+{"date":"2026-12-29","ver":"0.1.0","place":"캠핑장","bug":"캠핑장 마트에서 물건을 못 삼","fix":"다시 살 수 있어요."},
+{"date":"2026-12-29","ver":"0.1.0","place":"전체","bug":"라디오를 켜면 화면이 0.5초 멈춤","fix":"0.01초로 줄여서 멈춤이 느껴지지 않아요."},
+{"date":"2026-12-29","ver":"0.1.0","place":"온천마을","bug":"온천 2층에서 이불과 어긋나게 누움","fix":"이불에 맞춰 누워요."},
+{"date":"2026-12-28","ver":"0.1.0","place":"도심","bug":"1인칭에서 가게 벽과 바닥이 자글거림","fix":"자글거리게 만들던 구석 그늘 효과를 뺐어요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"해변","bug":"회전교차로에서 해변 쪽 길이 유턴처럼 꺾이고 투명 벽이 있음","fix":"길을 완만하게 다시 잇고 투명 벽을 없앴어요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"전체","bug":"뛰면서 E를 누르면 자주 안 눌림","fix":"누르는 순간 실행되고, 조금 이르거나 지나쳐도 인정돼요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"전체","bug":"걷거나 뛸 때 옷이 뚫림","fix":"밑단과 허리, 치마가 몸을 따라 움직여요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"놀이공원","bug":"내린 루지 카트가 기다리는 카트와 겹침","fix":"카트가 간격을 두고 줄을 서요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"놀이공원","bug":"잠수함 손님 줄이 멈춤","fix":"일행이 통로 건너 옆자리에도 나눠 앉아요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"도심","bug":"놀이기구 전구가 도심 하늘에 떠 있음","fix":"전구를 기구에 다시 붙였어요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"놀이공원","bug":"잠수함 문틈으로 밖이 보임","fix":"안쪽 문틀과 창유리를 만들어 넣었어요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"놀이공원","bug":"숲속 열차의 레일 받침과 바닥이 깜박임","fix":"같은 자리에 겹쳐 있던 면을 뗐어요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"놀이공원","bug":"숲속 마을역 안내 표지판에 구멍","fix":"화살 팻말 끝을 메웠어요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"놀이공원","bug":"중앙 다리 쪽에 울타리가 없음","fix":"다리 사이 섬 양옆에 난간을 세웠어요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"놀이공원","bug":"자이로드롭 안전바가 몸과 안 맞음","fix":"가슴과 배 앞으로 내려오게 새로 만들었어요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"놀이공원","bug":"사진사 옆이 투명 벽에 막힘","fix":"옛 매점이 남긴 투명 벽 일곱 곳을 없앴어요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"놀이공원","bug":"회전목마 손님이 출구에서 줄을 서고 서로 겹침","fix":"정문 쪽으로 줄을 서고, 탈 때도 순서를 지켜요."},
+{"date":"2026-12-27","ver":"0.1.0","place":"놀이공원","bug":"열차 역 승강장이 울타리로 막혀 있음","fix":"열차가 서 있는 동안 안전문이 내려가요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"온천마을","bug":"계단 옆 돌벽이 깜박임","fix":"겹쳐 있던 벽을 길이에 맞게 다시 놓았어요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"온천마을","bug":"다리와 하얀 벽이 겹침","fix":"다리 밑을 지나는 돌담을 낮췄어요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"온천마을","bug":"물길의 하얀 돌담이 끊어짐","fix":"굽은 곳까지 끊김 없이 이었어요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"온천마을","bug":"입구 자판기가 길을 막음","fix":"탈의실 앞 자판기를 치웠어요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"온천마을","bug":"계단 옆에 구멍이 있음","fix":"큰길 두 곳과 신사 계단의 틈을 메웠어요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"온천마을","bug":"엉뚱한 곳에서 운세가 뽑힘","fix":"신사 앞에 뽑기 통을 다시 세웠어요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"온천마을","bug":"찻집 바 자리에 앉을 수 없음","fix":"음식에 가려도 자리가 잡혀요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"캠핑장","bug":"캠프 마트에서 장작과 아이스크림이 안 담김","fix":"다시 담을 수 있어요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"휴게소","bug":"커피를 받으면 1인칭에서 손과 컵이 따로 보임","fix":"손이 컵과 식판을 쥐어요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"차","bug":"계기판에 연료가 없고 내비가 가려짐","fix":"연료와 배터리를 보여 주고 내비 자리를 옮겼어요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"차","bug":"1인칭에서 창문 테두리가 깜박임","fix":"차마다 겹쳐 있던 면을 없앴어요."},
+{"date":"2026-12-26","ver":"0.1.0","place":"도심","bug":"도심 차들이 차선을 안 지킴","fix":"차선 가운데를 따라 달려요."},
+{"date":"2026-12-25","ver":"0.1.0","place":"휴게소","bug":"정문 문턱에서 걸음이 막힘","fix":"걸리지 않고 들어가요."},
+{"date":"2026-12-25","ver":"0.1.0","place":"놀이공원","bug":"벤치에 앉으면 엉덩이가 뜸","fix":"벤치 높이에 맞춰 앉아요."},
+{"date":"2026-12-23","ver":"0.1.0","place":"캠핑장","bug":"보트가 물에 잠기고 탄 사람이 파묻힘","fix":"앉는 자리를 올리고 배 바닥 색을 바로잡았어요."}
 ];
 </script>
 <script>
 // 다운로드. url 이 비어 있으면 "준비 중"으로 보인다. ver 는 PATCHES 맨 위와 같게 쓴다.
-const DOWNLOAD = { ver: '0.2.3', url: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.2.3/CozyWeekend-win-Setup.exe', zip: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.2.3/CozyWeekend-0.2.3.zip', size: '1.2GB' };
-// 홈의 곳: [이름, 사진, 한마디]
+const DOWNLOAD = { ver: '0.2.3', url: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.2.3/MunggeDong-Setup.exe', zip: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.2.3/CozyWeekend-0.2.3.zip', size: '1.2GB' };
+// 홈의 곳: [이름, 사진, 그림 지도(img/map.jpg)에서 그림이 있는 자리 [왼쪽, 위, 너비, 높이] %, 설명, 할 것]
 const STOPS = [
-  ['도심', 'city_night', '마트에서 장을 보고, 내 집을 꾸미고, 출근도 해요.'],
-  ['휴게소', 'now_rest', '달리다 배고프면 들러서 먹고, 차도 충전해요.'],
-  ['놀이공원', 'carousel', '롤러코스터와 후룸라이드, 대관람차를 직접 타요.'],
-  ['온천마을', 'onsen_dusk', '유카타로 갈아입고 노천탕에 몸을 담가요.'],
-  ['캠핑장', 'lake', '텐트를 치고, 모닥불에 고기를 굽고, 호수에서 낚시해요.'],
-  ['해변', 'beach', '모래사장을 걷고, 바닷가 가게 다섯 곳에 들러요.'],
-  ['농촌', 'farm', '내 밭에 작물 여섯 가지를 심고 키워요.'],
+  ['도심', 'now_city', [3.5, 55.5, 30, 28], '굽은 길과 개울이 있는 소도시예요. 내 집도, 직장도, 단골 가게도 여기에 있어요.', ['마트와 편의점에서 장보기', '고시원에서 시작해 2층 주택까지 이사', '직업 훈련소에서 배우고 출근하기', '옷가게 여섯 곳 돌아보기']],
+  ['휴게소', 'now_rest', [31.5, 39, 24, 22], '고속도로를 달리다 배고프거나 기름이 떨어지면 들러요.', ['키오스크로 주문해서 먹기', '넣은 만큼만 내는 주유', '전기차 충전']],
+  ['놀이공원', 'carousel', [7, 14, 27, 29], '호수와 강을 낀 여덟 구역에 놀이기구가 가득해요. 구경만 하는 게 아니라 전부 직접 타요.', ['467m 롤러코스터와 후룸라이드', '대관람차, 바이킹, 자이로드롭, 범퍼카', '급류 래프팅과 잠수함, 언덕 루지', '역 여섯 곳을 도는 꼬마 기차']],
+  ['온천마을', 'now_onsen', [50.5, 13, 26, 28], '강과 폭포, 붉은 다리가 있는 산속 마을이에요. 밤에 등불이 켜질 때 가 보세요.', ['유카타로 갈아입고 마을 산책', '노천탕과 사우나, 족욕장', '우동가게와 찻집', '2층 료칸에서 하룻밤']],
+  ['캠핑장', 'lake', [57.3, 54, 24, 22.5], '호숫가에 자리를 잡고 하룻밤 자고 와요. 트렁크에 짐을 싣는 것부터 시작이에요.', ['텐트와 해먹, 모닥불 피우기', '고기를 굽고 요리하기', '보트를 타고 물고기 아홉 종 낚시']],
+  ['해변', 'beach', [77, 23, 17, 32], '바다 다리를 건너면 나오는 솔바람 해변이에요.', ['모래사장과 등대까지 걷기', '들어가서 쓰는 바닷가 가게 다섯 곳']],
+  ['농촌', 'farm', [33, 70, 25, 18.5], '내 밭이 있는 곳이에요. 심어 두고 놀다 와서 거둬요.', ['작물 여섯 가지 키우기', '농촌 가게에서 장보고 도구 좋게 바꾸기']],
 ];
 const FUN = [
-  ['flume', '놀이기구는 직접 타요', '467m 롤러코스터와 두 번 떨어지는 후룸라이드가 기다려요.'],
-  ['outfit', '나처럼 꾸며요', '머리 11가지, 옷과 소품 44가지. 색도 바꿀 수 있어요.'],
-  ['pet_ham', '동물을 데려와 키워요', '보호소에서 새끼를 만나 집으로 데려와요.'],
-  ['cars', '마음에 드는 차로 떠나요', '작은 스쿠터부터 캠핑카까지 다섯 대가 있어요.'],
-  ['room', '친구를 불러요', '여섯 자리 코드만 알려 주면 최대 여덟 명이 같은 세계에서 놀아요.'],
-  ['home', '집을 꾸며요', '고시원에서 2층 주택까지, 가구 54가지로 채워요.'],
+  ['home', '내 집', '고시원, 원룸, 아파트, 2층 주택. 돈을 모아 더 넓은 집으로 옮기고, 가구 54가지로 꾸며요. 내가 찍은 사진을 액자로 걸 수도 있어요.'],
+  ['arrow_taxi', '직업', '소방관, 경찰관, 택시기사, 요리사, 한의사, 프로그래머가 될 수 있어요. 훈련소에서 배우고, 출근하면 옷도 저절로 갈아입어요.'],
+  ['cars', '내 차', '스쿠터부터 캠핑카까지 다섯 대가 있어요. 1인칭으로 직접 몰고, 내비게이션에 갈 곳을 찍으면 길을 알려 줘요.'],
+  ['ride_friend', '친구', '방을 만들고 숫자 여섯 자리 코드를 알려 주면 돼요. 최대 여덟 명이 한 동네에서 놀고, 친구 차도 얻어 타요.'],
+  ['pet_ham', '동물', '유기동물 보호소에서 새끼를 만나 집으로 데려와요. 강아지는 여덟 종이고, 용품점에서 필요한 것을 사 줘요.'],
+  ['outfit', '꾸미기', '머리 11가지와 눈 8가지, 옷과 소품 44가지를 따로 골라 입어요. 색도 바꿀 수 있어요.'],
 ];
 // 게임 안 조작 안내와 같다
 const KEYS = [
@@ -412,7 +418,7 @@ const bugsOf = (e) => BUGS.filter((b) => e.from <= b.date && b.date <= e.to);
 const inMonth = (k) => days.filter((e) => ym(e.from) <= k && k <= ym(e.to));
 const newest = days[days.length - 1], firstMonth = ym(days[0].from), lastMonth = ym(newest.to) > ym(today) ? ym(newest.to) : ym(today);
 
-let month = ym(newest.to), picked = newest, yearOpen = false, year = 0, ver = PATCHES[0].ver;
+let month = ym(newest.to), picked = newest, yearOpen = false, year = 0, ver = PATCHES.find((p) => p.ver.endsWith('.0')).ver;
 
 // 사진 크게 보기
 const big = $('big'); big.onclick = () => big.close();
@@ -420,17 +426,18 @@ const zoom = (cls, f, text, ...kids) => { const b = btn(cls, () => { big.querySe
 const thumbs = (list) => list.length ? el('div', 'thumbs', ...list.map(([f, t]) => zoom('', f, t, t))) : null;
 
 const go = (kind, v) => { const h = `#${kind}=${encodeURIComponent(v)}`; if (location.hash === h) route(); else location.hash = h; };
-const toBugs = (place, mon) => { $('bugPlace').value = place; $('bugMonth').value = mon; $('bugWord').value = ''; go('bug', place); };
 
-// 홈
-let stop = '놀이공원';
+// 홈. 지도에서 고른 곳이 왼쪽에 나온다
+const dots = (list) => el('ul', 'dots', ...list.map((t) => el('li', '', t)));
+const toDown = () => btn('get', () => { location.hash = 'down'; scrollTo(0, 0); }, '무료로 다운로드');
+let stop = null;
 function drawHome() {
-  const s = STOPS.find((x) => x[0] === stop); $('goPic').src = pic(s[1]).src; $('goPic').alt = `게임 속 ${s[0]}`; $('goName').textContent = s[0]; $('goText').textContent = s[2];
-  for (const b of $('stops').children) b.setAttribute('aria-pressed', b.textContent === stop);
+  const s = STOPS.find((x) => x[0] === stop); for (const b of $('paper').children) b.setAttribute('aria-pressed', b.textContent === stop);
+  $('side').replaceChildren(...(s ? [btn('link', () => { stop = null; drawHome(); }, '처음으로'), el('h2', '', s[0]), Object.assign(pic(s[1]), { className: 'shot', alt: `게임 속 ${s[0]}` }), el('p', '', s[3]), dots(s[4])]
+    : [el('h2', '', '오늘은 어디로 갈까요?'), el('p', '', '구름시 뭉게동은 집을 구하고, 출근하고, 차를 몰고 놀러 다니는 동네 생활 게임이에요. 일곱 곳이 길로 이어져 있어서 어디든 직접 운전해서 가요.'), el('p', '', '지도에서 가 보고 싶은 곳을 눌러 보세요.'), dots(['혼자서도, 친구와 최대 여덟 명까지', '한글로 된 무료 게임', ['윈도우 64비트', DOWNLOAD.size].filter(Boolean).join(', ')])]), toDown());
 }
-$('stops').append(...STOPS.map(([k, f]) => btn('', () => { stop = k; drawHome(); }, pic(f), el('span', '', k))));
-$('doList').append(...FUN.map(([f, t, d]) => zoom('', f, t, el('b', '', t), el('span', '', d))));
-for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => { location.hash = b.dataset.go; scrollTo(0, 0); };
+$('paper').append(...STOPS.map(([k, , at]) => { const b = btn('place', () => { stop = k; drawHome(); }, el('span', '', k)); ['left', 'top', 'width', 'height'].forEach((n, i) => { b.style[n] = at[i] + '%'; }); return b; }));
+$('doList').append(...FUN.map(([f, t, d]) => el('li', '', zoom('', f, t), el('div', '', el('h3', '', t), el('p', '', d)))));
 
 // 다운로드
 $('downVer').textContent = DOWNLOAD.ver; $('downInfo').textContent = ['윈도우 64비트', '무료', DOWNLOAD.size].filter(Boolean).join(', ');
@@ -479,7 +486,12 @@ function drawDay() {
   const arrow = (cls, x, name) => { const b = btn(`arrow ${cls}`, () => go('day', x.from)); b.disabled = !x; b.ariaLabel = name; return b; };
   const head = (k) => el('span', 'p', k);
   r.replaceChildren(...[e.vs ? compare(e.vs) : lead && zoom('lead', lead[0], lead[1]), el('div', 'when jua', el('span', '', range(e)), el('span', '', arrow('prev', days[i - 1], '이전 기록'), arrow('next', days[i + 1], '다음 기록'))), el('h2', '', e.title), e.sum && el('p', 'sum', e.sum),
-    e.only ? rows(bugsOf(e).map((b) => [b.place, b.bug]), head) : rows(e.did, head), thumbs(e.vs ? e.photos : rest), n && !e.only ? btn('link', () => toBugs('모든 장소', ym(e.from) === ym(e.to) ? ym(e.from) : '모든 달'), `이때 고친 버그 ${n}개 보기`) : null].filter(Boolean));
+    e.only ? rows(bugsOf(e).map((b) => [b.place, b.bug]), head) : rows(e.did, head), thumbs(e.vs ? e.photos : rest), n && !e.only ? fixedThen(e, n, head) : null].filter(Boolean));
+}
+// 버전이 나온 날은 패치노트로, 그 전에는 그 자리에서 펼친다
+function fixedThen(e, n, head) {
+  const p = PATCHES.find((x) => e.from <= x.date && x.date <= e.to); if (p) return btn('link', () => go('patch', bigOf(p).ver), '이날 나온 패치노트 보기');
+  const list = rows(bugsOf(e).map((b) => [b.place, b.bug]), head), b = btn('link', () => { list.hidden = !list.hidden; b.setAttribute('aria-expanded', !list.hidden); }, `이때 고친 버그 ${n}개`); list.hidden = true; b.setAttribute('aria-expanded', false); return el('div', 'then', b, list);
 }
 
 // 그때와 지금: 같은 자리 사진 두 장을 밀어서 비교
@@ -490,38 +502,36 @@ function compare(list) {
   for (const [k, f] of list) pick.append(btn('', () => show(k, f), k)); show(...list[0]); return el('div', '', box, pick);
 }
 
-// 패치노트
-function drawPatch() {
-  $('vers').replaceChildren(...PATCHES.map((p) => { const b = btn('', () => go('patch', p.ver), p.ver, el('small', '', say(p.date).full)); b.setAttribute('aria-pressed', p.ver === ver); return b; }));
-  const p = PATCHES.find((x) => x.ver === ver), part = (name, list) => list?.length ? [el('h3', '', name), el('ul', '', ...list.map((t) => el('li', '', t)))] : [];
-  $('patchRight').replaceChildren(el('div', 'ver jua', p.ver), el('div', 'when jua', el('span', '', say(p.date).full)), el('h2', '', p.title), ...(p.photo ? [zoom('lead', p.photo, p.title)] : []), ...part('새로 생긴 것', p.add), ...part('좋아진 것', p.better), ...part('고친 것', p.fix));
+// 패치노트. 큰 버전은 그 아래 세부 버전의 버그까지 모두 센다
+const series = (v) => v.split('.').slice(0, 2).join('.'), isBig = (p) => p.ver.endsWith('.0'), bigOf = (p) => PATCHES.find((x) => isBig(x) && series(x.ver) === series(p.ver));
+const kidsOf = (p) => PATCHES.filter((x) => !isBig(x) && series(x.ver) === series(p.ver)), fixedIn = (p) => BUGS.filter((b) => b.ver && (isBig(p) ? series(b.ver) === series(p.ver) : b.ver === p.ver));
+function drawPatch(showBugs) {
+  const p = PATCHES.find((x) => x.ver === ver), top = bigOf(p), pick = (cls, x, text) => { const b = btn(cls, () => go('patch', x.ver), x.ver, el('small', '', text)); b.setAttribute('aria-pressed', x === p || cls === 'main' && x === top); return b; };
+  $('vers').replaceChildren(...PATCHES.filter(isBig).map((x) => { const kids = kidsOf(x); return el('div', '', pick('main', x, say(x.date).full), x === top && kids.length ? el('div', 'sub', ...kids.map((k) => pick('', k, k.short || k.title))) : null); }));
+  $('patchRight').replaceChildren(...(showBugs ? bugPage(p) : patchPage(p)).filter(Boolean));
 }
-
-// 버그 수정
-const fill = (id, all, list) => $(id).replaceChildren(...[all, ...list].map((x) => { const o = el('option', '', x[1] || x); o.value = x[1] ? x[0] : x; return o; }));
-const count = (k) => BUGS.filter((b) => b.place === k).length;
-fill('bugPlace', ['모든 장소', '모든 장소'], [...new Set(BUGS.map((b) => b.place))].sort((a, b) => count(b) - count(a)).map((k) => [k, `${k} (${count(k)})`]));
-fill('bugMonth', ['모든 달', '모든 달'], [...new Set(BUGS.map((b) => ym(b.date)))].sort().reverse().map((k) => [k, `${+k.slice(0, 4)}년 ${+k.slice(5)}월`]));
-function drawBugs() {
-  const p = $('bugPlace').value, m = $('bugMonth').value, w = $('bugWord').value.trim();
-  const list = BUGS.filter((b) => (p === '모든 장소' || b.place === p) && (m === '모든 달' || ym(b.date) === m) && (!w || `${b.place} ${b.bug} ${b.fix}`.includes(w))).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
-  $('bugCount').textContent = `${list.length}개`; const out = []; let last, ul;
-  for (const b of list) { if (b.date !== last) { out.push(el('h3', '', say(last = b.date).full), ul = el('ul')); } ul.append(el('li', '', el('span', 'p', b.place), el('span', '', b.bug), el('span', 'fix', b.fix), b.photo && zoom('', b.photo, b.bug))); }
-  $('bugList').replaceChildren(...(out.length ? out : [el('p', 'none', '찾는 버그가 없어요. 장소나 달을 바꿔 보세요.')]));
+function patchPage(p) {
+  const part = (name, list) => list?.length ? [el('h3', '', name), el('ul', 'plain', ...list.map((t) => el('li', '', t)))] : [], n = fixedIn(p).length;
+  const news = p.main && el('ul', 'news', ...p.main.map(([f, t, d, v]) => el('li', '', zoom('lead', f, t), el('div', '', el('b', '', t), el('p', '', d), v ? btn('link', () => { go('patch', v); scrollTo(0, 0); }, `${v} 자세히 보기`) : null))));
+  return [el('div', 'when jua', el('span', '', `${p.ver}, ${say(p.date).full}`)), el('h2', '', p.title), p.photo && zoom('lead', p.photo, p.title), news, ...part('새로 생긴 것', p.add), ...part('좋아진 것', p.better), ...part('그 밖에', p.more),
+    n && btn('fixes', () => { go('patch', p.ver + '/bugs'); scrollTo(0, 0); }, `버그 ${n}건 수정`, el('span', '', '자세히 보기'))];
 }
-$('bugPlace').onchange = () => go('bug', $('bugPlace').value); $('bugMonth').onchange = $('bugWord').oninput = drawBugs;
+function bugPage(p) { // 큰 버전이면 세부 버전별로 나눈다
+  const all = fixedIn(p), list = (l) => el('ul', '', ...l.map((b) => el('li', '', el('span', 'p', b.place), el('span', '', b.bug), el('span', 'fix', b.fix), b.photo ? zoom('', b.photo, b.bug) : null)));
+  const vers = isBig(p) ? PATCHES.filter((x) => series(x.ver) === series(p.ver)).map((x) => [x.ver, all.filter((b) => b.ver === x.ver)]).filter(([, l]) => l.length) : [];
+  return [btn('back', () => go('patch', p.ver), `${p.ver} 패치노트로`), el('h2', '', `${p.ver}에서 고친 버그 ${all.length}건`), el('div', 'bugs', ...(vers.length > 1 ? vers.flatMap(([v, l]) => [el('h3', '', `${v}, ${l.length}건`), list(l)]) : [list(all)]))];
+}
 
 // 주소 끝(#day=…)이 지금 보는 것. 뒤로 가기가 된다
-const TABS = ['home', 'day', 'patch', 'bug', 'down'];
+const TABS = ['home', 'day', 'patch', 'down'];
 function route() {
-  const [kind, v] = decodeURIComponent(location.hash.slice(1)).split('='), tab = TABS.includes(kind) ? kind : 'home';
+  const [kind, v] = decodeURIComponent(location.hash.slice(1)).split('='), tab = TABS.includes(kind) ? kind : kind === 'bug' ? 'patch' : 'home'; // bug 는 옛 버그 수정 탭 주소
   for (const t of TABS) { $(t).hidden = t !== tab; $('tab-' + t).setAttribute('aria-selected', t === tab); }
   if (tab === 'home') drawHome();
   if (tab === 'day') { const e = days.find((x) => x.from === v); picked = e || newest; if (!(keep && inMonth(month).includes(picked)) && !(inMonth(month).includes(picked) && ym(picked.from) === month)) month = ym(picked.from); keep = false; yearOpen = false; drawMonth(); drawDay(); }
-  if (tab === 'patch') { if (PATCHES.some((p) => p.ver === v)) ver = v; drawPatch(); }
-  if (tab === 'bug') { if (v && [...$('bugPlace').options].some((o) => o.value === v)) $('bugPlace').value = v; drawBugs(); }
+  if (tab === 'patch') { const [w, sub] = (v || '').split('/'); if (PATCHES.some((p) => p.ver === w)) ver = w; drawPatch(sub === 'bugs'); }
 }
-for (const t of ['home', 'down']) $('tab-' + t).onclick = () => { location.hash = t; }; $('tab-day').onclick = () => go('day', (picked || newest).from); document.querySelector('h1 a').onclick = () => scrollTo(0, 0); $('tab-patch').onclick = () => go('patch', ver); $('tab-bug').onclick = () => go('bug', $('bugPlace').value);
+for (const t of ['home', 'down']) $('tab-' + t).onclick = () => { location.hash = t; }; $('tab-day').onclick = () => go('day', (picked || newest).from); document.querySelector('h1 a').onclick = () => scrollTo(0, 0); $('tab-patch').onclick = () => go('patch', ver);
 addEventListener('hashchange', route);
 addEventListener('keydown', (e) => { // ← → 로 앞뒤 기록
   if ($('day').hidden || big.open || yearOpen || !picked || e.ctrlKey || e.altKey || e.metaKey) return; const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key], x = d && days[days.indexOf(picked) + d]; if (x) go('day', x.from);
