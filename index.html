@@ -12,7 +12,7 @@
 <style>
 @font-face { font-family: Jua; src: url(jua.ttf); font-display: block; }
 /* 새 로고의 색: sign 표지판, cloud 구름 글자 둘레, ink 짙은 테두리. sun 은 다운로드 단추와 사진 위에서 고른 칸에만 쓴다. */
-:root { --bg: #fff; --pale: #eaf4fb; --line: #cfe3f2; --ink: #1b3f66; --soft: #4b6884; --sign: #2f76bd; --cloud: #4f94d3; --sun: #ffc83a; --side: clamp(16px, 3vw, 44px); --edge: max(var(--side), calc(50vw - 656px)); }
+:root { --bg: #fff; --pale: #eaf4fb; --line: #cfe3f2; --ink: #1b3f66; --soft: #4b6884; --sign: #2f76bd; --cloud: #4f94d3; --sun: #ffc83a; --side: clamp(16px, 3vw, 44px); --edge: max(var(--side), calc(50vw - 656px)); --wide: clamp(16px, 4vw, 84px); --e: cubic-bezier(.3, .8, .3, 1); --strip: clamp(92px, 14vh, 132px); --stage: calc(100vh - 96px - var(--strip)); }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-padding-top: 240px; }
 [hidden] { display: none !important; }
@@ -24,11 +24,11 @@ img { display: block; max-width: 100%; }
 ul { list-style: none; padding: 0; }
 :focus-visible { outline: 4px solid var(--sign); outline-offset: 2px; }
 
-/* 표지판: 지금 있는 곳을 알려 준다 (고른 탭, 고른 큰 버전, 지도에서 고른 곳) */
-.tabs button[aria-selected=true], .vers .main[aria-pressed=true], .place[aria-pressed=true] span { background: var(--sign); color: #fff; box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px #fff; outline: 3px solid var(--ink); outline-offset: -1px; }
+/* 표지판: 지금 있는 곳을 알려 준다 (고른 탭, 고른 큰 버전) */
+.tabs button[aria-selected=true], .vers .main[aria-pressed=true] { background: var(--sign); color: #fff; box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px #fff; outline: 3px solid var(--ink); outline-offset: -1px; }
 
 header { background: var(--pale); }
-.top { padding: 0 var(--edge); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.top { padding: 0 var(--wide); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .top img { height: 76px; margin: 10px 0; }
 .tabs { display: flex; gap: clamp(4px, 1vw, 14px); }
 .tabs button { padding: 11px 20px 8px; border-radius: 13px; font-size: clamp(19px, 1.7vw, 23px); color: var(--ink); }
@@ -38,14 +38,22 @@ main { max-width: 1400px; margin: 0 auto; padding: 32px clamp(16px, 3vw, 44px) 7
 .two { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 44px; align-items: start; }
 .left { position: sticky; top: 20px; }
 
-/* 홈: 왼쪽 글, 오른쪽 그림 지도. 글은 그림 위에 얹지 않는다 (낮은 노트북 화면에서 겹쳤다) */
+/* 홈: 첫 탭은 하루를 따라가는 소개, 나머지는 장소마다 화면 가득 사진 한 장 */
 .get { display: inline-block; padding: 14px 32px 11px; border-radius: 17px; background: var(--sun); color: var(--ink); font: 400 24px/1.3 Jua, "Malgun Gothic", sans-serif; text-decoration: none; border: 5px solid var(--ink); } .get:hover { background: #ffd666; } .get.wait { background: var(--pale); border-color: var(--line); color: var(--soft); }
-.town { display: grid; grid-template-columns: calc(var(--edge) + 390px) minmax(0, 1fr); height: clamp(572px, calc(100vh - 96px), 960px); }
-.side { display: flex; flex-direction: column; gap: 12px; padding: clamp(18px, 3.4vh, 44px) 30px clamp(16px, 3vh, 34px) var(--edge); overflow: auto; }
-.side h2 { font-size: clamp(32px, 2.9vw, 42px); line-height: 1.25; text-wrap: balance; } .side .shot { flex: 1 1 130px; min-height: 96px; max-height: 250px; width: 100%; object-fit: cover; border-radius: 16px; } .side .get { flex: none; align-self: start; margin-top: auto; } .side .link { align-self: start; margin: 0; font-size: 18px; }
-.dots li { position: relative; padding: 3px 0 3px 21px; } .dots li::before { content: ""; position: absolute; left: 0; top: 13px; width: 11px; height: 8px; border-radius: 5px; background: var(--cloud); }
-.map { position: relative; overflow: hidden; container-type: size; background: #d7eef5; } .paper { position: absolute; left: 50%; top: calc((100cqh - max(100cqh, 66.6cqw)) * .8); width: max(100cqw, 150.2cqh); aspect-ratio: 3 / 2; transform: translateX(-50%); background: url(img/map.jpg) center / 100% 100%; }
-.place { position: absolute; } .place span { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -20%); padding: 7px 17px 5px; border-radius: 12px; background: #fff; outline: 3px solid var(--ink); outline-offset: -1px; font-size: clamp(17px, 1.6vw, 23px); white-space: nowrap; } .place:hover span { background: #d5e9f8; } .place[aria-pressed=true]:hover span { background: var(--sign); } .place:focus-visible { outline: none; } .place:focus-visible span { outline: 4px solid var(--sun); }
+/* 소개: 길 위에 사진을 늘어놓는다. 자리는 모두 100 x 40 칸짜리 판 기준이고 한 칸(--u)이 화면에 맞춰 커진다 */
+.day { --u: max(min(10.4px, 1vw), min(1vw, var(--stage) / 40)); display: grid; place-items: center; min-height: var(--stage); background: #bfe0f6; overflow: hidden; }
+.plan { position: relative; width: calc(100 * var(--u)); height: calc(40 * var(--u)); }
+.road { position: absolute; left: calc(-30 * var(--u)); top: 0; width: calc(160 * var(--u)); height: 100%; overflow: visible; } .road path { fill: none; stroke: #fff; stroke-width: 5.4; } .road path + path { stroke: var(--sun); stroke-width: .55; stroke-dasharray: 2 2; stroke-linecap: round; }
+.hi { position: absolute; left: calc(3.4 * var(--u)); top: calc(1.8 * var(--u)); display: grid; justify-items: start; gap: calc(1 * var(--u)); } .hi h2 { font-size: calc(4.5 * var(--u)); line-height: 1.12; } .hi p { font-size: max(14px, calc(1.32 * var(--u))); } .hi .get { padding: calc(.75 * var(--u)) calc(1.7 * var(--u)) calc(.6 * var(--u)); font-size: calc(1.6 * var(--u)); }
+.snap { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); rotate: var(--r); border: calc(.55 * var(--u)) solid #fff; border-radius: calc(.5 * var(--u)); background: #fff; transition: rotate .35s var(--e), scale .35s var(--e); } .snap:hover, .snap:focus-visible { rotate: 0deg; scale: 1.05; z-index: 5; }
+.snap img { width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 50%); border-radius: calc(.25 * var(--u)); }
+.snap span { position: absolute; left: calc(var(--tx) * var(--u)); top: calc(var(--ty) * var(--u)); text-align: left; white-space: pre; font-size: calc(var(--s) * var(--u)); line-height: 1.12; -webkit-text-stroke: calc(.62 * var(--u)) #fff; paint-order: stroke fill; }
+.cut { position: absolute; left: calc(var(--x) * var(--u)); bottom: 0; height: calc(var(--h) * var(--u)); max-width: none; pointer-events: none; z-index: 3; } .cut.dog { bottom: calc(-.7 * var(--u)); }
+/* 장소 */
+.at { position: relative; display: grid; align-items: center; min-height: var(--stage); padding: 20px var(--wide); overflow: hidden; background: var(--ink); } .at > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: come .5s; } @keyframes come { from { opacity: 0; } }
+.board { position: relative; width: clamp(380px, 32vw, 620px); padding: clamp(18px, min(2.4vw, 4vh), 46px) clamp(22px, 2.4vw, 46px); border-radius: 26px; background: #fff; border: 6px solid var(--sign); outline: 5px solid var(--ink); display: grid; gap: clamp(8px, 1.8vh, 20px); font-size: clamp(16px, min(1.12vw, 2.5vh), 21px); } .board h2 { font-size: clamp(32px, min(3.2vw, 6.2vh), 58px); line-height: 1.2; } .board .get { justify-self: start; }
+.dots li { position: relative; padding: 3px 0 3px 21px; } .dots li::before { content: ""; position: absolute; left: 0; top: calc(3px + .8em - 4px); width: 11px; height: 8px; border-radius: 5px; background: var(--cloud); }
+.strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; height: var(--strip); padding: 12px var(--wide); background: var(--pale); } .strip button { display: flex; flex-direction: column; min-height: 0; border-radius: 14px; overflow: hidden; background: #fff; } .strip img { flex: 1; min-height: 0; width: 100%; object-fit: cover; } .strip span { width: 100%; padding: 6px 4px 3px; font-size: 19px; line-height: 1.25; } .strip button:hover span { background: #d5e9f8; } .strip button[aria-pressed=true] { outline: 5px solid var(--sun); } .strip button[aria-pressed=true] span { background: var(--sun); } .strip button:focus-visible { outline: 5px solid var(--sign); }
 .fun { padding: 64px var(--edge) 80px; } .fun h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.25; } .intro { max-width: 660px; margin: 8px 0 34px; font-size: 18px; }
 .do { display: grid; grid-template-columns: 1fr 1fr; gap: 38px 44px; } .do li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 22px; align-items: start; } .do button { border-radius: 14px; overflow: hidden; cursor: zoom-in; } .do img { width: 100%; height: 150px; object-fit: cover; } .do h3 { font-size: 24px; margin-bottom: 3px; line-height: 1.3; }
 
@@ -143,9 +151,11 @@ dialog::backdrop { background: rgb(20 44 72 / .88); }
 dialog img { max-width: 94vw; max-height: 86vh; border-radius: 16px; cursor: zoom-out; }
 dialog p { color: #fff; text-align: center; margin-top: 10px; }
 
-@media (max-width: 1100px) { .town { grid-template-columns: calc(var(--side) + 330px) minmax(0, 1fr); height: auto; min-height: 572px; } .map { height: auto; aspect-ratio: 3 / 2; align-self: start; container-type: inline-size; } .paper { top: 0; width: 100%; } .side .shot { flex: none; height: 150px; } }
 @media (max-width: 900px) {
-  .town { display: flex; flex-direction: column; min-height: 0; } .map { order: -1; width: 100%; } .side { padding: 20px var(--side); } .side .shot { height: 190px; } .place span { padding: 4px 8px 2px; border-radius: 9px; font-size: 14px; outline-width: 2px; }
+  .day { display: block; --u: 2.55vw; min-height: 0; padding: 26px 16px 34px; } .plan { width: auto; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 14px; } .road, .cut.dog { display: none; }
+  .hi { position: static; grid-column: 1 / -1; gap: 14px; } .hi h2 { font-size: clamp(36px, 11.5vw, 70px); } .hi p { font-size: 17px; } .hi .get { font-size: 22px; padding: 14px 28px 11px; } .cut.girl { left: auto; right: 0; top: 0; height: 36vw; z-index: 0; }
+  .snap { position: relative; left: auto; top: auto; width: 100%; height: 42vw; border-width: 6px; } .snap.big { grid-column: 1 / -1; height: 52vw; } .snap span { left: 6px; top: auto; bottom: -18px; font-size: clamp(18px, 5.2vw, 32px); -webkit-text-stroke-width: 7px; }
+  .at { display: block; padding: 0 0 20px; min-height: 0; background: none; } .at > img { position: static; height: 58vw; object-position: 72% 50%; } .board { width: auto; margin: 20px 16px 0; font-size: 17px; } .strip { height: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); } .strip button { height: 84px; } .strip span { font-size: 15px; }
   .two { grid-template-columns: minmax(0, 1fr); gap: 26px; } .left { position: static; }
   .top { flex-wrap: wrap; gap: 0 20px; } .top img { height: 60px; margin: 10px 0 0; }
   .cal { gap: 4px; } .cell { height: 60px; padding: 4px 7px; border-radius: 9px; } .cell .n, div.cell .n { font-size: 17px; top: 4px; left: 7px; } .cell .t { display: none; } .cell.on { outline-width: 4px; }
@@ -158,6 +168,7 @@ dialog p { color: #fff; text-align: center; margin-top: 10px; }
   .news li { grid-template-columns: minmax(0, 1fr); gap: 10px; } .news li + li { margin-top: 28px; } .fixes { padding: 16px 18px 13px; font-size: 20px; } .fixes span { font-size: 17px; white-space: nowrap; }
   .bugs li { grid-template-columns: minmax(0, 1fr) 84px; } .bugs .p { grid-row: auto; grid-column: 1 / -1; } .bugs .fix { grid-column: 1; } .bugs li button { grid-area: 2 / 2 / span 2; } .bugs li img { width: 84px; height: 54px; }
 }
+@media (prefers-reduced-motion: reduce) { .snap, .at > img { transition: none; animation: none; } }
 </style>
 </head>
 <body>
@@ -169,7 +180,7 @@ dialog p { color: #fff; text-align: center; margin-top: 10px; }
 </div></header>
 
 <div id="home" role="tabpanel" aria-labelledby="tab-home">
-  <section class="town"><div class="side" id="side" aria-live="polite"></div><div class="map"><div class="paper" id="paper"></div></div></section>
+  <div id="stage" aria-live="polite"></div><div class="strip" id="strip"></div>
   <section class="fun">
     <h2>뭉게동에서 하는 일</h2>
     <p class="intro">집을 구하고, 출근해서 돈을 벌고, 쉬는 날엔 차를 몰고 놀러 가요. 정해진 순서나 끝은 없어요. 하고 싶은 것부터 하면 돼요.</p>
@@ -372,15 +383,24 @@ window.BUGS = [
 <script>
 // 다운로드. url 이 비어 있으면 "준비 중"으로 보인다. ver 는 PATCHES 맨 위와 같게 쓴다.
 const DOWNLOAD = { ver: '0.2.3', url: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.2.3/MunggeDong-Setup.exe', zip: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.2.3/CozyWeekend-0.2.3.zip', size: '1.2GB' };
-// 홈의 곳: [이름, 사진, 그림 지도(img/map.jpg)에서 그림이 있는 자리 [왼쪽, 위, 너비, 높이] %, 설명, 할 것]
+// 홈의 장소 탭: [이름, 사진(at_이름, 아래 줄의 작은 사진은 s_이름), 설명, 할 것]
 const STOPS = [
-  ['도심', 'now_city', [3.5, 55.5, 30, 28], '굽은 길과 개울이 있는 소도시예요. 내 집도, 직장도, 단골 가게도 여기에 있어요.', ['마트와 편의점에서 장보기', '고시원에서 시작해 2층 주택까지 이사', '직업 훈련소에서 배우고 출근하기', '옷가게 여섯 곳 돌아보기']],
-  ['휴게소', 'now_rest', [31.5, 39, 24, 22], '고속도로를 달리다 배고프거나 기름이 떨어지면 들러요.', ['키오스크로 주문해서 먹기', '넣은 만큼만 내는 주유', '전기차 충전']],
-  ['놀이공원', 'carousel', [7, 14, 27, 29], '호수와 강을 낀 여덟 구역에 놀이기구가 가득해요. 구경만 하는 게 아니라 전부 직접 타요.', ['467m 롤러코스터와 후룸라이드', '대관람차, 바이킹, 자이로드롭, 범퍼카', '급류 래프팅과 잠수함, 언덕 루지', '역 여섯 곳을 도는 꼬마 기차']],
-  ['온천마을', 'now_onsen', [50.5, 13, 26, 28], '강과 폭포, 붉은 다리가 있는 산속 마을이에요. 밤에 등불이 켜질 때 가 보세요.', ['유카타로 갈아입고 마을 산책', '노천탕과 사우나, 족욕장', '우동가게와 찻집', '2층 료칸에서 하룻밤']],
-  ['캠핑장', 'lake', [57.3, 54, 24, 22.5], '호숫가에 자리를 잡고 하룻밤 자고 와요. 트렁크에 짐을 싣는 것부터 시작이에요.', ['텐트와 해먹, 모닥불 피우기', '고기를 굽고 요리하기', '보트를 타고 물고기 아홉 종 낚시']],
-  ['해변', 'beach', [77, 23, 17, 32], '바다 다리를 건너면 나오는 솔바람 해변이에요.', ['모래사장과 등대까지 걷기', '들어가서 쓰는 바닷가 가게 다섯 곳']],
-  ['농촌', 'farm', [33, 70, 25, 18.5], '내 밭이 있는 곳이에요. 심어 두고 놀다 와서 거둬요.', ['작물 여섯 가지 키우기', '농촌 가게에서 장보고 도구 좋게 바꾸기']],
+  ['도심', 'town', '굽은 길과 개울이 있는 소도시예요. 내 집도, 직장도, 단골 가게도 여기에 있어요.', ['마트와 편의점에서 장보기', '고시원에서 시작해 2층 주택까지 이사', '직업 훈련소에서 배우고 출근하기', '옷가게 여섯 곳 돌아보기']],
+  ['휴게소', 'rest', '고속도로를 달리다 배고프거나 기름이 떨어지면 들러요.', ['키오스크로 주문해서 먹기', '넣은 만큼만 내는 주유', '전기차 충전']],
+  ['놀이공원', 'park', '호수와 강을 낀 여덟 구역에 놀이기구가 가득해요. 구경만 하는 게 아니라 전부 직접 타요.', ['467m 롤러코스터와 후룸라이드', '대관람차, 바이킹, 자이로드롭, 범퍼카', '급류 래프팅과 잠수함, 언덕 루지', '역 여섯 곳을 도는 꼬마 기차']],
+  ['온천마을', 'onsen', '강과 폭포, 붉은 다리가 있는 산속 마을이에요. 밤에 등불이 켜질 때 가 보세요.', ['유카타로 갈아입고 마을 산책', '노천탕과 사우나, 족욕장', '우동가게와 찻집', '2층 료칸에서 하룻밤']],
+  ['캠핑장', 'camp', '호숫가에 자리를 잡고 하룻밤 자고 와요. 트렁크에 짐을 싣는 것부터 시작이에요.', ['텐트와 해먹, 모닥불 피우기', '고기를 굽고 요리하기', '보트를 타고 물고기 아홉 종 낚시']],
+  ['해변', 'beach', '바다 다리를 건너면 나오는 솔바람 해변이에요.', ['모래사장과 등대까지 걷기', '들어가서 쓰는 바닷가 가게 다섯 곳']],
+  ['농촌', 'farm', '내 밭이 있는 곳이에요. 심어 두고 놀다 와서 거둬요.', ['작물 여섯 가지 키우기', '농촌 가게에서 장보고 도구 좋게 바꾸기']],
+];
+// 소개 탭의 하루: [사진(day_이름), 누르면 가는 장소, 글, 자리]
+const DAY = [
+  ['home', '도심', '내 방에서\n일어나', '--x:3;--y:24.6;--w:17.5;--h:13.4;--r:-3deg;--at:50% 60%;--tx:-1.6;--ty:9;--s:2.1'],
+  ['fire', '도심', '소방관으로\n출근하고', '--x:37;--y:2.2;--w:17;--h:14.4;--r:2.5deg;--at:26% 50%;--tx:-2.6;--ty:10.6;--s:2.2'],
+  ['drive', '휴게소', '퇴근하면\n차 몰고 훌쩍', '--x:57.5;--y:1.6;--w:24;--h:13.6;--r:-2deg;--tx:12.6;--ty:9.6;--s:2.2', 'big'],
+  ['yukata', '온천마을', '온천 마을\n산책하다가', '--x:83.5;--y:4;--w:14;--h:17.4;--r:3deg;--at:42% 50%;--tx:-3;--ty:13.4;--s:2.1'],
+  ['ride', '놀이공원', '회전목마\n한 바퀴', '--x:71.5;--y:23;--w:22;--h:14.6;--r:-2.5deg;--tx:15;--ty:9.8;--s:2.2'],
+  ['fireside', '캠핑장', '밤에는 친구들과 모닥불', '--x:41;--y:19;--w:28;--h:18.6;--r:1.5deg;--at:70% 50%;--tx:-3.6;--ty:14.6;--s:2.5', 'big'],
 ];
 const FUN = [
   ['home', '내 집', '고시원, 원룸, 아파트, 2층 주택. 돈을 모아 더 넓은 집으로 옮기고, 가구 54가지로 꾸며요. 내가 찍은 사진을 액자로 걸 수도 있어요.'],
@@ -427,16 +447,24 @@ const thumbs = (list) => list.length ? el('div', 'thumbs', ...list.map(([f, t]) 
 
 const go = (kind, v) => { const h = `#${kind}=${encodeURIComponent(v)}`; if (location.hash === h) route(); else location.hash = h; };
 
-// 홈. 지도에서 고른 곳이 왼쪽에 나온다
+// 홈. 첫 탭은 소개, 나머지는 장소. 주소는 #home, #home=온천마을
 const dots = (list) => el('ul', 'dots', ...list.map((t) => el('li', '', t)));
 const toDown = () => btn('get', () => { location.hash = 'down'; scrollTo(0, 0); }, '무료로 다운로드');
-let stop = null;
-function drawHome() {
-  const s = STOPS.find((x) => x[0] === stop); for (const b of $('paper').children) b.setAttribute('aria-pressed', b.textContent === stop);
-  $('side').replaceChildren(...(s ? [btn('link', () => { stop = null; drawHome(); }, '처음으로'), el('h2', '', s[0]), Object.assign(pic(s[1]), { className: 'shot', alt: `게임 속 ${s[0]}` }), el('p', '', s[3]), dots(s[4])]
-    : [el('h2', '', '오늘은 어디로 갈까요?'), el('p', '', '구름시 뭉게동은 집을 구하고, 출근하고, 차를 몰고 놀러 다니는 동네 생활 게임이에요. 일곱 곳이 길로 이어져 있어서 어디든 직접 운전해서 가요.'), el('p', '', '지도에서 가 보고 싶은 곳을 눌러 보세요.'), dots(['혼자서도, 친구와 최대 여덟 명까지', '한글로 된 무료 게임', ['윈도우 64비트', DOWNLOAD.size].filter(Boolean).join(', ')])]), toDown());
+const toStop = (k) => { if (k) go('home', k); else history.pushState(null, '', '#home'), route(); };
+const ROAD = 'M-70 37C-40 37-20 37-4 36C14 34 22 40 30 31S34 10 46 9S74 5 92 11S98 31 82 31S62 24 54 29';
+function drawHome(name) {
+  const s = STOPS.find((x) => x[0] === name), box = el('section', s ? 'at' : 'day');
+  if (s) box.append(Object.assign(pic('at_' + s[1]), { alt: `게임 속 ${s[0]}` }), el('div', 'board', el('h2', '', s[0]), el('p', '', s[2]), dots(s[3]), toDown()));
+  else {
+    const plan = el('div', 'plan'); plan.innerHTML = `<svg class="road" viewBox="-30 0 160 40" aria-hidden="true"><path d="${ROAD}"/><path d="${ROAD}"/></svg><div class="hi"><h2>뭉게동에서<br>보내는 하루</h2><p>집을 구하고, 일하고, 차를 몰고 놀러 다니는<br>동네 생활 게임이에요.<br>친구와 여덟 명까지 같이 놀아요.</p></div>`; plan.lastChild.append(toDown());
+    for (const [f, to, t, at, big] of DAY) { const b = btn('snap' + (big ? ' ' + big : ''), () => { toStop(to); scrollTo(0, 0); }, pic('day_' + f), el('span', '', t)); b.style.cssText = at; b.setAttribute('aria-label', `${t.replace('\n', ' ')}. ${to} 보기`); plan.append(b); }
+    for (const [f, at] of [['girl', '--x:27;--h:19.6'], ['dog', '--x:19.4;--h:9.4']]) { const i = pic(`img/cut_${f}.png`); i.className = 'cut ' + f; i.style.cssText = at; plan.append(i); }
+    box.append(plan);
+  }
+  $('stage').replaceChildren(box); [...$('strip').children].forEach((b, i) => b.setAttribute('aria-pressed', i === STOPS.indexOf(s) + 1));
 }
-$('paper').append(...STOPS.map(([k, , at]) => { const b = btn('place', () => { stop = k; drawHome(); }, el('span', '', k)); ['left', 'top', 'width', 'height'].forEach((n, i) => { b.style[n] = at[i] + '%'; }); return b; }));
+$('strip').append(...[['소개', 'day'], ...STOPS].map(([k, f], i) => btn('', () => toStop(i && k), pic('s_' + f), el('span', '', k))));
+addEventListener('load', () => { for (const [, f] of STOPS) new Image().src = `img/at_${f}.jpg`; }); // 눌렀을 때 바로 뜨게
 $('doList').append(...FUN.map(([f, t, d]) => el('li', '', zoom('', f, t), el('div', '', el('h3', '', t), el('p', '', d)))));
 
 // 다운로드
@@ -527,7 +555,7 @@ const TABS = ['home', 'day', 'patch', 'down'];
 function route() {
   const [kind, v] = decodeURIComponent(location.hash.slice(1)).split('='), tab = TABS.includes(kind) ? kind : kind === 'bug' ? 'patch' : 'home'; // bug 는 옛 버그 수정 탭 주소
   for (const t of TABS) { $(t).hidden = t !== tab; $('tab-' + t).setAttribute('aria-selected', t === tab); }
-  if (tab === 'home') drawHome();
+  if (tab === 'home') drawHome(v);
   if (tab === 'day') { const e = days.find((x) => x.from === v); picked = e || newest; if (!(keep && inMonth(month).includes(picked)) && !(inMonth(month).includes(picked) && ym(picked.from) === month)) month = ym(picked.from); keep = false; yearOpen = false; drawMonth(); drawDay(); }
   if (tab === 'patch') { const [w, sub] = (v || '').split('/'); if (PATCHES.some((p) => p.ver === w)) ver = w; drawPatch(sub === 'bugs'); }
 }
