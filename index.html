@@ -146,6 +146,20 @@ main { max-width: 1400px; margin: 0 auto; padding: 32px clamp(16px, 3vw, 44px) 7
 .bugs .p { grid-row: span 2; color: var(--sign); font: 400 18px/1.5 Jua, "Malgun Gothic", sans-serif; } .bugs .fix { grid-column: 2; color: var(--soft); }
 .bugs li button { grid-area: 1 / 3 / span 2; align-self: start; border-radius: 9px; overflow: hidden; cursor: zoom-in; } .bugs li img { width: 96px; height: 60px; object-fit: cover; }
 
+/* 의견 보내기: 엽서를 적어 우체통에 넣는다 */
+.post { background: #bfe0f6; overflow: hidden; } .post .in { max-width: 1290px; margin: 0 auto; padding: 34px 24px 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 34px; align-items: end; }
+.post .ask { grid-column: 1 / -1; } .post .ask h2 { font-size: clamp(34px, 4vw, 52px); line-height: 1.2; } .post .ask p { margin-top: 4px; font-size: 18px; }
+.mail { background: #fff; border: 5px solid var(--ink); border-radius: 18px; display: grid; grid-template-columns: 1fr 1.12fr; transition: transform .7s cubic-bezier(.5, 0, .8, .4), opacity .25s .5s; transform-origin: 100% 55%; } .mail.go { transform: translate(270px, 30px) scale(.08) rotate(9deg); opacity: 0; }
+.photo { position: relative; margin: 22px 0 22px 22px; border: 3px dashed #8db7da; border-radius: 10px; background: var(--pale); display: grid; place-items: center; text-align: center; min-height: 300px; overflow: hidden; } .photo:focus-within { outline: 4px solid var(--sign); } .photo.over { background: #d5e9f8; } .photo input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; } .photo b { font: 400 23px/1.35 Jua, "Malgun Gothic", sans-serif; } .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; } .photo button { position: absolute; right: 10px; top: 10px; background: var(--ink); color: #fff; padding: 7px 13px 5px; border-radius: 9px; }
+.write { padding: 22px 26px 24px; min-width: 0; } .write fieldset { border: 0; padding: 0; min-width: 0; } .write legend, .write .lab { display: block; padding: 0; margin-bottom: 7px; font: 400 19px/1.4 Jua, "Malgun Gothic", sans-serif; }
+.stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; } .stamps label { position: relative; text-align: center; font: 400 17px Jua, "Malgun Gothic", sans-serif; background: radial-gradient(circle at 5px 5px, #fff 3px, transparent 3.5px) -5px -5px / 10px 10px, var(--line); padding: 9px 9px 8px; cursor: pointer; } .stamps span { display: block; background: #fff; padding: 6px 0 3px; } .stamps svg { width: 36px; height: 36px; display: block; margin: 0 auto 1px; } .stamps input { position: absolute; opacity: 0; } .stamps label:has(:checked) { background-color: var(--sign); transform: rotate(-4deg) scale(1.08); } .stamps label:has(:checked) span { background: #fff3c9; } .stamps label:has(:focus-visible) { outline: 4px solid var(--sign); outline-offset: 2px; }
+.write textarea { display: block; width: 100%; height: 144px; border: 0; padding: 0 4px; resize: none; color: var(--ink); font: 18px/36px "Noto Sans KR", "Malgun Gothic", sans-serif; background: repeating-linear-gradient(#fff 0 34px, #a9c6dd 34px 36px) local; } .write textarea::placeholder { color: #5d7893; } .write .cnt { text-align: right; font-size: 14px; color: var(--soft); }
+.write .end { display: flex; gap: 12px; align-items: end; margin-top: 8px; } .write .end label { flex: 1; min-width: 0; } .write .nick { width: 100%; border: 2px solid #a9c6dd; border-radius: 10px; padding: 10px 12px; font: 17px "Noto Sans KR", "Malgun Gothic", sans-serif; color: var(--ink); } .write .get, .thanks .get { padding: 12px 26px 9px; font-size: 22px; border-width: 4px; white-space: nowrap; } .write .get:disabled { opacity: .6; }
+.write .err { background: #fff3c9; border-radius: 10px; padding: 10px 14px; margin-top: 14px; font-size: 16px; }
+.thanks { background: #fff; border: 5px solid var(--ink); border-radius: 18px; padding: 60px 44px; align-self: center; } .thanks h2 { font-size: 40px; line-height: 1.25; } .thanks p { margin: 8px 0 22px; font-size: 18px; } .thanks:focus { outline: none; }
+.stand { position: relative; height: 470px; } .stand .box { position: absolute; right: 14px; bottom: 0; width: 190px; overflow: visible; } .stand img { position: absolute; bottom: 0; max-width: none; } .stand .girl2 { left: -14px; height: 285px; } .stand .dog2 { left: 104px; bottom: -8px; height: 128px; }
+.post .know { grid-column: 1; font-size: 15px; margin: -14px 0 24px; } .lane { height: 92px; background: #fff; position: relative; } .lane::after { content: ""; position: absolute; inset: 42px 0 auto; height: 9px; background: repeating-linear-gradient(90deg, var(--sun) 0 36px, transparent 36px 74px); }
+
 dialog { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; }
 dialog::backdrop { background: rgb(20 44 72 / .88); }
 dialog img { max-width: 94vw; max-height: 86vh; border-radius: 16px; cursor: zoom-out; }
@@ -168,14 +182,16 @@ dialog p { color: #fff; text-align: center; margin-top: 10px; }
   .news li { grid-template-columns: minmax(0, 1fr); gap: 10px; } .news li + li { margin-top: 28px; } .fixes { padding: 16px 18px 13px; font-size: 20px; } .fixes span { font-size: 17px; white-space: nowrap; }
   .bugs li { grid-template-columns: minmax(0, 1fr) 84px; } .bugs .p { grid-row: auto; grid-column: 1 / -1; } .bugs .fix { grid-column: 1; } .bugs li button { grid-area: 2 / 2 / span 2; } .bugs li img { width: 84px; height: 54px; }
 }
-@media (prefers-reduced-motion: reduce) { .snap, .at > img { transition: none; animation: none; } }
+@media (max-width: 980px) { .post .in { grid-template-columns: minmax(0, 1fr); } .mail { grid-template-columns: minmax(0, 1fr); } .mail.go { transform: translateY(300px) scale(.08); } .photo { margin: 18px 18px 0; min-height: 200px; } .write { padding: 18px; } .write .end { flex-wrap: wrap; } .post .know { margin: -14px 0 0; } .stand { width: 300px; height: 360px; margin: 0 auto; } .stand .box { width: 150px; } }
+@media (max-width: 480px) { .stamps { grid-template-columns: repeat(3, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .mail, .snap, .at > img { transition: none; animation: none; } }
 </style>
 </head>
 <body>
 <header><div class="top">
   <h1><a href="#home" aria-label="구름시 뭉게동, 홈으로"><img src="img/logo.png" alt=""></a></h1>
   <div class="tabs" role="tablist">
-    <button role="tab" id="tab-home" aria-controls="home">홈</button><button role="tab" id="tab-day" aria-controls="day">개발기</button><button role="tab" id="tab-patch" aria-controls="patch">패치노트</button><button role="tab" id="tab-down" aria-controls="down">다운로드</button>
+    <button role="tab" id="tab-home" aria-controls="home">홈</button><button role="tab" id="tab-day" aria-controls="day">개발기</button><button role="tab" id="tab-patch" aria-controls="patch">패치노트</button><button role="tab" id="tab-say" aria-controls="say">의견 보내기</button><button role="tab" id="tab-down" aria-controls="down">다운로드</button>
   </div>
 </div></header>
 
@@ -186,6 +202,24 @@ dialog p { color: #fff; text-align: center; margin-top: 10px; }
     <p class="intro">집을 구하고, 출근해서 돈을 벌고, 쉬는 날엔 차를 몰고 놀러 가요. 정해진 순서나 끝은 없어요. 하고 싶은 것부터 하면 돼요.</p>
     <ul class="do" id="doList"></ul>
   </section>
+</div>
+<div class="post" id="say" role="tabpanel" aria-labelledby="tab-say" hidden>
+  <div class="in">
+    <div class="ask"><h2>뭉게동에 뭐가 있으면 좋을까요?</h2><p>입고 싶은 옷, 놓고 싶은 가구, 가 보고 싶은 곳. 작은 것도 좋아요.</p></div>
+    <form class="mail" id="mail">
+      <div class="photo" id="mailDrop"><span id="mailHint"><b>사진 붙이기</b><br>눌러서 고르거나 끌어다 놓거나<br>Ctrl+V로 붙여 주세요<br>없어도 괜찮아요</span><input type="file" accept="image/*" id="mailFile" aria-label="사진 고르기"></div>
+      <div class="write">
+        <fieldset><legend>어떤 이야기인가요?</legend><div class="stamps" id="mailKind"></div></fieldset>
+        <label class="lab" for="mailText">하고 싶은 말</label><textarea id="mailText" maxlength="200" required placeholder="예: 이런 체크 목도리 만들어 주세요!"></textarea><p class="cnt" id="mailCount">0/200</p>
+        <div class="end"><label><span class="lab">별명 (안 적어도 돼요)</span><input class="nick" id="mailNick" maxlength="12" autocomplete="off"></label><button class="get" id="mailGo">우체통에 넣기</button></div>
+        <p class="err" id="mailErr" role="alert" hidden></p>
+      </div>
+    </form>
+    <section class="thanks" id="mailOk" tabindex="-1" hidden><h2>우체통에 쏙 들어갔어요!</h2><p>하나하나 직접 읽어 볼게요. 게임에 들어가면 패치노트에 적어 둘게요.</p><button class="get" id="mailMore">한 장 더 보내기</button></section>
+    <div class="stand" aria-hidden="true"><svg class="box" viewBox="0 0 190 400"><rect x="82" y="205" width="26" height="195" fill="#8a98a6" stroke="#1b3f66" stroke-width="6"/><path d="M12 92a83 70 0 0 1 166 0v130a16 16 0 0 1-16 16H28a16 16 0 0 1-16-16z" fill="#d9483f" stroke="#1b3f66" stroke-width="7"/><path d="M25 94a70 58 0 0 1 140 0" fill="none" stroke="#f08a7f" stroke-width="7"/><rect x="38" y="100" width="114" height="17" rx="8" fill="#1b3f66"/><path d="M69 190a19 19 0 0 1-1-38 27 27 0 0 1 50-4 21 21 0 0 1 3 42z" fill="#fff"/><g id="mailFlag"><path d="M181 168V84h27v26h-27" fill="#ffc83a" stroke="#1b3f66" stroke-width="6" stroke-linejoin="round"/></g></svg><img class="girl2" src="img/cut_girl.png" alt=""><img class="dog2" src="img/cut_dog.png" alt=""></div>
+    <p class="know">보낸 의견은 만든 사람만 봐요. 얼굴 사진, 이름, 연락처 같은 개인정보는 넣지 말아 주세요.</p>
+  </div>
+  <div class="lane"></div>
 </div>
 <main>
   <div class="two" id="day" role="tabpanel" aria-labelledby="tab-day">
@@ -662,7 +696,40 @@ function bugPage(p) { // 큰 버전이면 세부 버전별로 나눈다
 }
 
 // 주소 끝(#day=…)이 지금 보는 것. 뒤로 가기가 된다
-const TABS = ['home', 'day', 'patch', 'down'];
+// 의견 보내기. 방 서버의 /mail 로 보내고, 아이디어 게시판의 우체통으로 들어간다 (tools/ideas)
+const MAIL_TO = location.hostname === '127.0.0.1' ? 'http://127.0.0.1:3396/mail' : 'https://desktop-mqidsha.taile6231a.ts.net:8443/mail'; // 앞의 것은 이 PC 에서 시험할 때
+{
+  const K='fill="#4f94d3" stroke="#1b3f66" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+  const ic={옷:`<path d="M13 6 4 12l4 7 4-2v14h16V17l4 2 4-7-9-6q-7 5-14 0z" ${K}/>`,가구:`<path d="M9 18V9q0-3 3-3h16q3 0 3 3v9M5 17q4-2 6 3v3h18v-3q2-5 6-3v13H5zM9 30v4M31 30v4" ${K}/>`,동물:`<path d="M20 19c6 0 10 6 9 10s-5 3-9 3-8 1-9-3 3-10 9-10z" ${K}/><g ${K}><ellipse cx="8" cy="17" rx="3" ry="4"/><ellipse cx="15" cy="10" rx="3" ry="4"/><ellipse cx="25" cy="10" rx="3" ry="4"/><ellipse cx="32" cy="17" rx="3" ry="4"/></g>`,장소:`<path d="M20 35S7 23 7 15a13 12 0 0 1 26 0c0 8-13 20-13 20z" ${K}/><circle cx="20" cy="15" r="4.500" fill="#fff" stroke="#1b3f66" stroke-width="2.400"/>`,기타:`<path d="M11 30a8 8 0 0 1-1-16 11 11 0 0 1 20-2 9 9 0 0 1 1 18z" ${K}/>`};
+  const WHY = { wait: '오늘은 우체통이 가득 찼어요. 쓴 글은 그대로 있으니 나중에 다시 넣어 주세요.', full: '오늘은 우체통이 가득 찼어요. 쓴 글은 그대로 있으니 나중에 다시 넣어 주세요.', bad: '이 의견은 보낼 수 없어요. 사진을 빼거나 글을 고쳐서 다시 넣어 주세요.' }, SHUT = '지금은 우체통이 닫혀 있어요. 쓴 글은 그대로 있으니 잠시 뒤 다시 넣어 주세요.';
+  $('mailKind').innerHTML = Object.entries(ic).map(([k, v], i) => `<label><input type="radio" name="kind" value="${k}" ${i ? '' : 'checked'}><span><svg viewBox="0 0 40 40">${v}</svg>${k}</span></label>`).join('');
+  const form = $('mail'), drop = $('mailDrop'), newId = () => [...crypto.getRandomValues(new Uint8Array(4))].map((n) => n.toString(16).padStart(2, '0')).join('');
+  let photo = null, id = newId(), wait = false; const err = (m) => { $('mailErr').textContent = m || ''; $('mailErr').hidden = !m; };
+  const draw = () => { drop.querySelectorAll('img, button').forEach((x) => x.remove()); $('mailHint').hidden = !!photo; if (!photo) return; const i = el('img'); i.src = photo; i.alt = '붙인 사진'; drop.append(i, btn('', () => { photo = null; $('mailFile').value = ''; draw(); }, '빼기')); };
+  // 보내기 전에 줄인다. 새로 그리므로 사진에 숨어 있던 찍은 곳 같은 정보도 빠진다
+  const take = async (files) => {
+    const f = [...files].find((x) => x.type.startsWith('image/')); if (!f) return err('사진 파일만 붙일 수 있어요.');
+    try {
+      const b = await createImageBitmap(f); let s = Math.min(1, 1280 / Math.max(b.width, b.height)), out;
+      do { const c = el('canvas'); c.width = Math.max(1, Math.round(b.width * s)); c.height = Math.max(1, Math.round(b.height * s)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(b, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', .82); s *= .7; } while (out.length > 1.2e6);
+      photo = out; err(); draw();
+    } catch { err('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); }
+  };
+  $('mailFile').onchange = (e) => e.target.files.length && take(e.target.files);
+  addEventListener('paste', (e) => { if (!$('say').hidden && !form.hidden && e.clipboardData.files.length) take(e.clipboardData.files); });
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); }; drop.ondragleave = () => drop.classList.remove('over'); drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); take(e.dataTransfer.files); };
+  $('mailText').oninput = () => { $('mailCount').textContent = `${$('mailText').value.length}/200`; };
+  form.onsubmit = async (e) => {
+    e.preventDefault(); if (wait) return; if (!$('mailText').value.trim()) return err('하고 싶은 말을 한 줄만 적어 주세요.');
+    wait = $('mailGo').disabled = true; $('mailGo').textContent = '넣는 중'; err(); let why;
+    try { const r = await (await fetch(MAIL_TO, { method: 'POST', body: JSON.stringify({ id, kind: form.kind.value, text: $('mailText').value, nick: $('mailNick').value, photo: photo ? photo.split(',')[1] : undefined }), signal: AbortSignal.timeout(30000) })).json(); why = r.ok ? null : WHY[r.why] || SHUT; } catch { why = SHUT; } // 답이 끊겨 다시 보내도 번호가 같아 한 번만 남는다
+    wait = $('mailGo').disabled = false; $('mailGo').textContent = '우체통에 넣기'; if (why) return err(why);
+    id = newId(); form.classList.add('go'); setTimeout(() => { form.hidden = true; $('mailOk').hidden = false; $('mailOk').focus({ preventScroll: true }); $('mailFlag').setAttribute('transform', 'translate(0 -30)'); }, 800);
+  };
+  $('mailMore').onclick = () => { form.reset(); photo = null; draw(); $('mailCount').textContent = '0/200'; $('mailOk').hidden = true; form.hidden = false; form.classList.remove('go'); $('mailFlag').removeAttribute('transform'); };
+}
+
+const TABS = ['home', 'day', 'patch', 'say', 'down'];
 function route() {
   const [kind, v] = decodeURIComponent(location.hash.slice(1)).split('='), tab = TABS.includes(kind) ? kind : kind === 'bug' ? 'patch' : 'home'; // bug 는 옛 버그 수정 탭 주소
   for (const t of TABS) { $(t).hidden = t !== tab; $('tab-' + t).setAttribute('aria-selected', t === tab); }
@@ -670,7 +737,7 @@ function route() {
   if (tab === 'day') { const e = days.find((x) => x.from === v); picked = e || newest; if (!(keep && inMonth(month).includes(picked)) && !(inMonth(month).includes(picked) && ym(picked.from) === month)) month = ym(picked.from); keep = false; yearOpen = false; drawMonth(); drawDay(); }
   if (tab === 'patch') { const [w, sub] = (v || '').split('/'); if (PATCHES.some((p) => p.ver === w)) ver = w; drawPatch(sub === 'bugs'); }
 }
-for (const t of ['home', 'down']) $('tab-' + t).onclick = () => { location.hash = t; }; $('tab-day').onclick = () => go('day', (picked || newest).from); document.querySelector('h1 a').onclick = () => scrollTo(0, 0); $('tab-patch').onclick = () => go('patch', ver);
+for (const t of ['home', 'say', 'down']) $('tab-' + t).onclick = () => { location.hash = t; }; $('tab-day').onclick = () => go('day', (picked || newest).from); document.querySelector('h1 a').onclick = () => scrollTo(0, 0); $('tab-patch').onclick = () => go('patch', ver);
 addEventListener('hashchange', route);
 addEventListener('keydown', (e) => { // ← → 로 앞뒤 기록
   if ($('day').hidden || big.open || yearOpen || !picked || e.ctrlKey || e.altKey || e.metaKey) return; const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key], x = d && days[days.indexOf(picked) + d]; if (x) go('day', x.from);
