@@ -287,6 +287,8 @@ window.LOG = [
 // 큰 버전: main 은 0.2 에서 달라진 큰 것 [사진, 제목, 설명, 들어온 세부 버전]. 세부 버전에 큰 변화가 있으면 여기에도 더한다. more 는 그 밖의 것.
 // 세부 버전: add 새로 생긴 것, better 좋아진 것. 고친 버그는 여기에 적지 않는다 (버그 목록에서 저절로 센다).
 window.PATCHES = [
+  { ver: '0.3.2', date: '2026-12-31', title: '겉모습은 그대로, 메모리를 1GB 덜 써요', short: '메모리와 용량 한 번 더 줄이기',
+    better: ['게임을 켰을 때 쓰는 메모리가 6.8GB에서 5.7GB로 줄어듦', '그래픽 메모리도 3.2GB에서 2.6GB로 줄어듦', '깔린 게임의 크기가 2.6GB에서 2.3GB로 줄어듦'] },
   { ver: '0.3.1', date: '2026-12-31', title: '겉모습은 그대로, 게임이 훨씬 가벼워졌어요', short: '그래픽 메모리와 용량 줄이기',
     better: ['그래픽 메모리를 3분의 1쯤 덜 씀. 사양이 낮은 컴퓨터에 여유가 생김', '깔린 게임의 크기가 3.9GB에서 2.6GB로, 처음 받는 크기가 1.2GB에서 0.9GB로 줄어듦'] },
   { ver: '0.3.0', date: '2026-12-30', title: '계절이 흐르고, 뭉게동에서 할 일이 훨씬 많아졌어요',
@@ -529,7 +531,7 @@ window.BUGS = [
 </script>
 <script>
 // 다운로드. url 이 비어 있으면 "준비 중"으로 보인다. ver 는 PATCHES 맨 위와 같게 쓴다.
-const DOWNLOAD = { ver: '0.3.1', url: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.3.1/MunggeDong-Setup.exe', zip: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.3.1/CozyWeekend-0.3.1.zip', size: '0.9GB' };
+const DOWNLOAD = { ver: '0.3.2', url: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.3.2/MunggeDong-Setup.exe', zip: 'https://github.com/NEWMINJUN/cozy-weekend/releases/download/v0.3.2/CozyWeekend-0.3.2.zip', size: '0.9GB' };
 // 홈의 장소 탭: [이름, 사진(at_이름, 아래 줄의 작은 사진은 s_이름), 설명, 할 것]
 const STOPS = [
   ['도심', 'town', '굽은 길과 개울이 있는 소도시예요. 내 집도, 직장도, 단골 가게도 여기에 있어요.', ['마트와 편의점에서 장보기', '고시원에서 시작해 2층 주택까지 이사', '직업 훈련소에서 배우고 출근하기', '옷가게 여섯 곳 돌아보기']],
